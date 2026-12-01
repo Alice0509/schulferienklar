@@ -1,0 +1,2394 @@
+{
+  "schemaVersion": 1,
+  "auditDate": "2026-12-01",
+  "scope": {
+    "states": 16,
+    "languages": [
+      "de",
+      "en"
+    ],
+    "calendarYears": [
+      2026,
+      2027,
+      2028,
+      2029,
+      2030
+    ],
+    "overlapWindow": {
+      "startDate": "2026-01-01",
+      "endDate": "2030-12-31"
+    },
+    "dateSemantics": "Inclusive start and end dates; an interval is included if any day overlaps the window. Cross-year intervals retain their original bounds.",
+    "includedRecords": "Default-calendar school holidays and fixed school-free dates for the applicable statewide/general-school schedule, with stated regional and school-choice caveats.",
+    "countingRule": "Each distinct start/end pair is counted once per state across all reviewed calendar years. Identical dates in different states remain separate records.",
+    "expectedDataOrigin": "Independently transcribed official state or KMK date schedules, normalized before comparison with repository data.",
+    "exclusions": [
+      "Complete audit of every statutory public holiday",
+      "School-specific movable dates not included in the default calendar",
+      "Vocational-school calendars outside the stated general-school scope",
+      "Unpublished or unverified dates beyond the reviewed official coverage"
+    ]
+  },
+  "totals": {
+    "uniqueStateIntervals2026To2030": 474,
+    "stateIntervals2027": 110,
+    "matchingStates": 16,
+    "missingExpectedIntervalsAfterChanges": 0,
+    "unexpectedDefaultIntervalsAfterChanges": 0,
+    "duplicateIntervals": 0
+  },
+  "sharedOfficialCrossCheckUrls": [
+    "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2025_26.pdf",
+    "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2026_27.pdf",
+    "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2027_28.pdf",
+    "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2028_29.pdf"
+  ],
+  "states": [
+    {
+      "stateCode": "BW",
+      "stateName": "Baden-Württemberg",
+      "canonicalDataset": "data/holidays/baden_wuerttemberg_v0_4.json",
+      "applicationDataset": "app/public/data/holidays/baden_wuerttemberg_v0_4.json",
+      "officialUrls": [
+        "https://km.baden-wuerttemberg.de/de/service/ferien"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-22",
+          "2026-01-05"
+        ],
+        [
+          "2026-03-30",
+          "2026-04-11"
+        ],
+        [
+          "2026-05-26",
+          "2026-06-05"
+        ],
+        [
+          "2026-07-30",
+          "2026-09-12"
+        ],
+        [
+          "2026-10-26",
+          "2026-10-30"
+        ],
+        [
+          "2026-10-31",
+          "2026-10-31"
+        ],
+        [
+          "2026-12-23",
+          "2027-01-09"
+        ],
+        [
+          "2027-03-25",
+          "2027-03-25"
+        ],
+        [
+          "2027-03-30",
+          "2027-04-03"
+        ],
+        [
+          "2027-05-18",
+          "2027-05-29"
+        ],
+        [
+          "2027-07-29",
+          "2027-09-11"
+        ],
+        [
+          "2027-11-02",
+          "2027-11-06"
+        ],
+        [
+          "2027-12-23",
+          "2028-01-08"
+        ],
+        [
+          "2028-04-13",
+          "2028-04-13"
+        ],
+        [
+          "2028-04-18",
+          "2028-04-22"
+        ],
+        [
+          "2028-06-06",
+          "2028-06-17"
+        ],
+        [
+          "2028-07-27",
+          "2028-09-09"
+        ],
+        [
+          "2028-10-30",
+          "2028-11-03"
+        ],
+        [
+          "2028-12-23",
+          "2029-01-05"
+        ],
+        [
+          "2029-03-26",
+          "2029-04-07"
+        ],
+        [
+          "2029-05-22",
+          "2029-06-01"
+        ],
+        [
+          "2029-07-26",
+          "2029-09-08"
+        ],
+        [
+          "2029-10-29",
+          "2029-11-02"
+        ],
+        [
+          "2029-12-22",
+          "2030-01-05"
+        ],
+        [
+          "2030-04-15",
+          "2030-04-26"
+        ],
+        [
+          "2030-06-11",
+          "2030-06-21"
+        ],
+        [
+          "2030-07-25",
+          "2030-09-07"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 27,
+      "intervalCount2027": 7,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "partial_published_and_verified_dates_only"
+    },
+    {
+      "stateCode": "BY",
+      "stateName": "Bayern",
+      "canonicalDataset": "data/holidays/bayern_v0_4.json",
+      "applicationDataset": "app/public/data/holidays/bayern_v0_4.json",
+      "officialUrls": [
+        "https://www.gesetze-bayern.de/Content/Document/BayVV_2230_1_1_0_K_13479/true",
+        "https://www.gesetze-bayern.de/Content/Document/BayFTG-4"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-22",
+          "2026-01-05"
+        ],
+        [
+          "2026-02-16",
+          "2026-02-20"
+        ],
+        [
+          "2026-03-30",
+          "2026-04-10"
+        ],
+        [
+          "2026-05-26",
+          "2026-06-05"
+        ],
+        [
+          "2026-08-03",
+          "2026-09-14"
+        ],
+        [
+          "2026-11-02",
+          "2026-11-06"
+        ],
+        [
+          "2026-11-18",
+          "2026-11-18"
+        ],
+        [
+          "2026-12-24",
+          "2027-01-08"
+        ],
+        [
+          "2027-02-08",
+          "2027-02-12"
+        ],
+        [
+          "2027-03-22",
+          "2027-04-02"
+        ],
+        [
+          "2027-05-18",
+          "2027-05-28"
+        ],
+        [
+          "2027-08-02",
+          "2027-09-13"
+        ],
+        [
+          "2027-11-02",
+          "2027-11-05"
+        ],
+        [
+          "2027-11-17",
+          "2027-11-17"
+        ],
+        [
+          "2027-12-24",
+          "2028-01-07"
+        ],
+        [
+          "2028-02-28",
+          "2028-03-03"
+        ],
+        [
+          "2028-04-10",
+          "2028-04-21"
+        ],
+        [
+          "2028-06-06",
+          "2028-06-16"
+        ],
+        [
+          "2028-07-31",
+          "2028-09-11"
+        ],
+        [
+          "2028-10-30",
+          "2028-11-03"
+        ],
+        [
+          "2028-11-22",
+          "2028-11-22"
+        ],
+        [
+          "2028-12-23",
+          "2029-01-05"
+        ],
+        [
+          "2029-02-12",
+          "2029-02-16"
+        ],
+        [
+          "2029-03-26",
+          "2029-04-06"
+        ],
+        [
+          "2029-05-22",
+          "2029-06-01"
+        ],
+        [
+          "2029-07-30",
+          "2029-09-10"
+        ],
+        [
+          "2029-10-29",
+          "2029-11-02"
+        ],
+        [
+          "2029-11-21",
+          "2029-11-21"
+        ],
+        [
+          "2029-12-24",
+          "2030-01-04"
+        ],
+        [
+          "2030-03-04",
+          "2030-03-08"
+        ],
+        [
+          "2030-04-15",
+          "2030-04-26"
+        ],
+        [
+          "2030-06-11",
+          "2030-06-21"
+        ],
+        [
+          "2030-07-29",
+          "2030-09-09"
+        ],
+        [
+          "2030-11-20",
+          "2030-11-20"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 34,
+      "intervalCount2027": 8,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "partial_published_and_verified_dates_only"
+    },
+    {
+      "stateCode": "BE",
+      "stateName": "Berlin",
+      "canonicalDataset": "data/holidays/berlin_v0_4.json",
+      "applicationDataset": "app/public/data/holidays/berlin_v0_4.json",
+      "officialUrls": [
+        "https://www.berlin.de/sen/bjf/service/kalender/ferien/ferienordnung-des-landes-berlin-2024_2025-bis-2029_2030.pdf?ts=1778499519"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-22",
+          "2026-01-02"
+        ],
+        [
+          "2026-02-02",
+          "2026-02-07"
+        ],
+        [
+          "2026-03-30",
+          "2026-04-10"
+        ],
+        [
+          "2026-05-15",
+          "2026-05-15"
+        ],
+        [
+          "2026-05-26",
+          "2026-05-26"
+        ],
+        [
+          "2026-07-09",
+          "2026-08-22"
+        ],
+        [
+          "2026-10-19",
+          "2026-10-31"
+        ],
+        [
+          "2026-12-23",
+          "2027-01-02"
+        ],
+        [
+          "2027-02-01",
+          "2027-02-06"
+        ],
+        [
+          "2027-03-22",
+          "2027-04-02"
+        ],
+        [
+          "2027-05-07",
+          "2027-05-07"
+        ],
+        [
+          "2027-05-18",
+          "2027-05-19"
+        ],
+        [
+          "2027-07-01",
+          "2027-08-14"
+        ],
+        [
+          "2027-10-11",
+          "2027-10-23"
+        ],
+        [
+          "2027-12-22",
+          "2027-12-31"
+        ],
+        [
+          "2028-01-31",
+          "2028-02-05"
+        ],
+        [
+          "2028-04-10",
+          "2028-04-22"
+        ],
+        [
+          "2028-05-26",
+          "2028-05-26"
+        ],
+        [
+          "2028-06-01",
+          "2028-06-02"
+        ],
+        [
+          "2028-07-01",
+          "2028-08-12"
+        ],
+        [
+          "2028-10-02",
+          "2028-10-14"
+        ],
+        [
+          "2028-12-22",
+          "2029-01-02"
+        ],
+        [
+          "2029-01-29",
+          "2029-02-03"
+        ],
+        [
+          "2029-03-09",
+          "2029-03-09"
+        ],
+        [
+          "2029-03-26",
+          "2029-04-06"
+        ],
+        [
+          "2029-04-30",
+          "2029-04-30"
+        ],
+        [
+          "2029-05-11",
+          "2029-05-11"
+        ],
+        [
+          "2029-05-22",
+          "2029-05-25"
+        ],
+        [
+          "2029-07-01",
+          "2029-08-11"
+        ],
+        [
+          "2029-10-01",
+          "2029-10-12"
+        ],
+        [
+          "2029-12-21",
+          "2030-01-04"
+        ],
+        [
+          "2030-02-04",
+          "2030-02-09"
+        ],
+        [
+          "2030-04-15",
+          "2030-04-26"
+        ],
+        [
+          "2030-05-31",
+          "2030-05-31"
+        ],
+        [
+          "2030-06-07",
+          "2030-06-07"
+        ],
+        [
+          "2030-07-04",
+          "2030-08-17"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 36,
+      "intervalCount2027": 8,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "partial_published_and_verified_dates_only"
+    },
+    {
+      "stateCode": "BB",
+      "stateName": "Brandenburg",
+      "canonicalDataset": "data/holidays/brandenburg_v0_4.json",
+      "applicationDataset": "app/public/data/holidays/brandenburg_v0_4.json",
+      "officialUrls": [
+        "https://bravors.brandenburg.de/sixcms/media.php/66/VV-Schulbetrieb-Anlage-1.pdf"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-22",
+          "2026-01-02"
+        ],
+        [
+          "2026-02-02",
+          "2026-02-07"
+        ],
+        [
+          "2026-03-30",
+          "2026-04-10"
+        ],
+        [
+          "2026-05-26",
+          "2026-05-26"
+        ],
+        [
+          "2026-07-09",
+          "2026-08-22"
+        ],
+        [
+          "2026-10-19",
+          "2026-10-30"
+        ],
+        [
+          "2026-12-23",
+          "2027-01-02"
+        ],
+        [
+          "2027-02-01",
+          "2027-02-06"
+        ],
+        [
+          "2027-03-22",
+          "2027-04-03"
+        ],
+        [
+          "2027-05-18",
+          "2027-05-18"
+        ],
+        [
+          "2027-07-01",
+          "2027-08-14"
+        ],
+        [
+          "2027-10-11",
+          "2027-10-23"
+        ],
+        [
+          "2027-12-23",
+          "2027-12-31"
+        ],
+        [
+          "2028-01-31",
+          "2028-02-05"
+        ],
+        [
+          "2028-04-10",
+          "2028-04-22"
+        ],
+        [
+          "2028-06-29",
+          "2028-08-12"
+        ],
+        [
+          "2028-10-02",
+          "2028-10-14"
+        ],
+        [
+          "2028-12-22",
+          "2029-01-02"
+        ],
+        [
+          "2029-01-29",
+          "2029-02-03"
+        ],
+        [
+          "2029-03-26",
+          "2029-04-06"
+        ],
+        [
+          "2029-05-22",
+          "2029-05-22"
+        ],
+        [
+          "2029-06-28",
+          "2029-08-11"
+        ],
+        [
+          "2029-10-01",
+          "2029-10-12"
+        ],
+        [
+          "2029-12-21",
+          "2030-01-04"
+        ],
+        [
+          "2030-02-04",
+          "2030-02-09"
+        ],
+        [
+          "2030-04-15",
+          "2030-04-26"
+        ],
+        [
+          "2030-07-04",
+          "2030-08-17"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 27,
+      "intervalCount2027": 7,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "partial_published_and_verified_dates_only"
+    },
+    {
+      "stateCode": "HB",
+      "stateName": "Bremen",
+      "canonicalDataset": "data/holidays/bremen_v0_4.json",
+      "applicationDataset": "app/public/data/holidays/bremen_v0_4.json",
+      "officialUrls": [
+        "https://www.bildung.bremen.de/ferientermine-3404",
+        "https://www.transparenz.bremen.de/metainformationen/verordnung-ueber-die-ferien-fuer-die-schulender-stadtgemeinden-bremen-und-bremerhaven-fuer-die-schuljahre-2024-2025-bis-2029-2030-vom-1-november-2022-186886?template=20_gp_ifg_meta_detail_d"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-22",
+          "2026-01-05"
+        ],
+        [
+          "2026-02-02",
+          "2026-02-03"
+        ],
+        [
+          "2026-03-23",
+          "2026-04-07"
+        ],
+        [
+          "2026-05-15",
+          "2026-05-15"
+        ],
+        [
+          "2026-05-26",
+          "2026-05-26"
+        ],
+        [
+          "2026-07-02",
+          "2026-08-12"
+        ],
+        [
+          "2026-10-12",
+          "2026-10-24"
+        ],
+        [
+          "2026-12-23",
+          "2027-01-09"
+        ],
+        [
+          "2027-02-01",
+          "2027-02-02"
+        ],
+        [
+          "2027-03-22",
+          "2027-04-03"
+        ],
+        [
+          "2027-05-07",
+          "2027-05-07"
+        ],
+        [
+          "2027-05-18",
+          "2027-05-18"
+        ],
+        [
+          "2027-07-08",
+          "2027-08-18"
+        ],
+        [
+          "2027-10-18",
+          "2027-10-30"
+        ],
+        [
+          "2027-12-23",
+          "2028-01-08"
+        ],
+        [
+          "2028-01-31",
+          "2028-02-01"
+        ],
+        [
+          "2028-04-10",
+          "2028-04-22"
+        ],
+        [
+          "2028-05-26",
+          "2028-05-26"
+        ],
+        [
+          "2028-06-06",
+          "2028-06-06"
+        ],
+        [
+          "2028-07-20",
+          "2028-08-30"
+        ],
+        [
+          "2028-10-02",
+          "2028-10-02"
+        ],
+        [
+          "2028-10-23",
+          "2028-11-04"
+        ],
+        [
+          "2028-12-27",
+          "2029-01-06"
+        ],
+        [
+          "2029-02-01",
+          "2029-02-02"
+        ],
+        [
+          "2029-03-19",
+          "2029-04-03"
+        ],
+        [
+          "2029-04-30",
+          "2029-04-30"
+        ],
+        [
+          "2029-05-11",
+          "2029-05-11"
+        ],
+        [
+          "2029-05-22",
+          "2029-05-22"
+        ],
+        [
+          "2029-07-19",
+          "2029-08-29"
+        ],
+        [
+          "2029-10-04",
+          "2029-10-05"
+        ],
+        [
+          "2029-10-22",
+          "2029-11-02"
+        ],
+        [
+          "2029-12-21",
+          "2030-01-05"
+        ],
+        [
+          "2030-01-31",
+          "2030-02-01"
+        ],
+        [
+          "2030-04-08",
+          "2030-04-23"
+        ],
+        [
+          "2030-05-31",
+          "2030-05-31"
+        ],
+        [
+          "2030-06-11",
+          "2030-06-11"
+        ],
+        [
+          "2030-07-11",
+          "2030-08-21"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 37,
+      "intervalCount2027": 8,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "partial_published_and_verified_dates_only"
+    },
+    {
+      "stateCode": "HH",
+      "stateName": "Hamburg",
+      "canonicalDataset": "data/holidays/hamburg_v0_4.json",
+      "applicationDataset": "app/public/data/holidays/hamburg_v0_4.json",
+      "officialUrls": [
+        "https://www.hamburg.de/resource/blob/134372/5bc131bdd36a604f67b361d21f7df37e/ferienordnung-hamburg-2024-2030-data.pdf"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-17",
+          "2026-01-02"
+        ],
+        [
+          "2026-01-30",
+          "2026-01-30"
+        ],
+        [
+          "2026-03-02",
+          "2026-03-13"
+        ],
+        [
+          "2026-05-11",
+          "2026-05-15"
+        ],
+        [
+          "2026-07-09",
+          "2026-08-19"
+        ],
+        [
+          "2026-10-19",
+          "2026-10-30"
+        ],
+        [
+          "2026-12-21",
+          "2027-01-01"
+        ],
+        [
+          "2027-01-29",
+          "2027-01-29"
+        ],
+        [
+          "2027-03-01",
+          "2027-03-12"
+        ],
+        [
+          "2027-05-07",
+          "2027-05-14"
+        ],
+        [
+          "2027-07-01",
+          "2027-08-11"
+        ],
+        [
+          "2027-10-11",
+          "2027-10-22"
+        ],
+        [
+          "2027-12-20",
+          "2027-12-31"
+        ],
+        [
+          "2028-01-28",
+          "2028-01-28"
+        ],
+        [
+          "2028-03-06",
+          "2028-03-17"
+        ],
+        [
+          "2028-05-22",
+          "2028-05-26"
+        ],
+        [
+          "2028-07-03",
+          "2028-08-11"
+        ],
+        [
+          "2028-10-02",
+          "2028-10-13"
+        ],
+        [
+          "2028-10-30",
+          "2028-10-30"
+        ],
+        [
+          "2028-12-18",
+          "2028-12-29"
+        ],
+        [
+          "2029-02-02",
+          "2029-02-02"
+        ],
+        [
+          "2029-03-05",
+          "2029-03-16"
+        ],
+        [
+          "2029-05-11",
+          "2029-05-18"
+        ],
+        [
+          "2029-07-02",
+          "2029-08-10"
+        ],
+        [
+          "2029-10-01",
+          "2029-10-12"
+        ],
+        [
+          "2029-12-21",
+          "2030-01-04"
+        ],
+        [
+          "2030-02-01",
+          "2030-02-01"
+        ],
+        [
+          "2030-03-04",
+          "2030-03-15"
+        ],
+        [
+          "2030-05-20",
+          "2030-05-24"
+        ],
+        [
+          "2030-05-31",
+          "2030-05-31"
+        ],
+        [
+          "2030-07-04",
+          "2030-08-14"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 31,
+      "intervalCount2027": 7,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "partial_published_and_verified_dates_only"
+    },
+    {
+      "stateCode": "HE",
+      "stateName": "Hessen",
+      "canonicalDataset": "data/holidays/hessen_v0_4.json",
+      "applicationDataset": "app/public/data/holidays/hessen_v0_4.json",
+      "officialUrls": [
+        "https://kultus.hessen.de/schulsystem/ferien/ferientermine"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-22",
+          "2026-01-10"
+        ],
+        [
+          "2026-03-30",
+          "2026-04-10"
+        ],
+        [
+          "2026-06-29",
+          "2026-08-07"
+        ],
+        [
+          "2026-10-05",
+          "2026-10-17"
+        ],
+        [
+          "2026-12-23",
+          "2027-01-12"
+        ],
+        [
+          "2027-03-22",
+          "2027-04-02"
+        ],
+        [
+          "2027-06-28",
+          "2027-08-06"
+        ],
+        [
+          "2027-10-04",
+          "2027-10-16"
+        ],
+        [
+          "2027-12-23",
+          "2028-01-11"
+        ],
+        [
+          "2028-04-03",
+          "2028-04-14"
+        ],
+        [
+          "2028-07-03",
+          "2028-08-11"
+        ],
+        [
+          "2028-10-09",
+          "2028-10-20"
+        ],
+        [
+          "2028-12-27",
+          "2029-01-12"
+        ],
+        [
+          "2029-03-29",
+          "2029-04-13"
+        ],
+        [
+          "2029-07-16",
+          "2029-08-24"
+        ],
+        [
+          "2029-10-15",
+          "2029-10-26"
+        ],
+        [
+          "2029-12-24",
+          "2030-01-11"
+        ],
+        [
+          "2030-04-08",
+          "2030-04-22"
+        ],
+        [
+          "2030-07-22",
+          "2030-08-30"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 19,
+      "intervalCount2027": 5,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "partial_published_and_verified_dates_only"
+    },
+    {
+      "stateCode": "MV",
+      "stateName": "Mecklenburg-Vorpommern",
+      "canonicalDataset": "data/holidays/mecklenburg_vorpommern_v0_4.json",
+      "applicationDataset": "app/public/data/holidays/mecklenburg_vorpommern_v0_4.json",
+      "officialUrls": [
+        "https://land-mv.de/seite/ferientermine",
+        "https://www.regierung-mv.de/serviceassistent/download?id=1681582#page=8",
+        "https://www.regierung-mv.de/serviceassistent/download?id=1650721#page=4"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-20",
+          "2026-01-03"
+        ],
+        [
+          "2026-02-09",
+          "2026-02-20"
+        ],
+        [
+          "2026-03-30",
+          "2026-04-08"
+        ],
+        [
+          "2026-05-15",
+          "2026-05-15"
+        ],
+        [
+          "2026-05-22",
+          "2026-05-26"
+        ],
+        [
+          "2026-07-13",
+          "2026-08-22"
+        ],
+        [
+          "2026-10-15",
+          "2026-10-24"
+        ],
+        [
+          "2026-12-21",
+          "2027-01-02"
+        ],
+        [
+          "2027-02-08",
+          "2027-02-19"
+        ],
+        [
+          "2027-03-24",
+          "2027-04-02"
+        ],
+        [
+          "2027-05-07",
+          "2027-05-07"
+        ],
+        [
+          "2027-05-14",
+          "2027-05-18"
+        ],
+        [
+          "2027-07-05",
+          "2027-08-14"
+        ],
+        [
+          "2027-10-14",
+          "2027-10-23"
+        ],
+        [
+          "2027-12-22",
+          "2028-01-04"
+        ],
+        [
+          "2028-02-05",
+          "2028-02-17"
+        ],
+        [
+          "2028-02-18",
+          "2028-02-18"
+        ],
+        [
+          "2028-04-12",
+          "2028-04-21"
+        ],
+        [
+          "2028-05-26",
+          "2028-05-26"
+        ],
+        [
+          "2028-06-02",
+          "2028-06-06"
+        ],
+        [
+          "2028-06-26",
+          "2028-08-05"
+        ],
+        [
+          "2028-10-02",
+          "2028-10-02"
+        ],
+        [
+          "2028-10-23",
+          "2028-10-28"
+        ],
+        [
+          "2028-10-30",
+          "2028-10-30"
+        ],
+        [
+          "2028-12-22",
+          "2029-01-02"
+        ],
+        [
+          "2029-02-05",
+          "2029-02-16"
+        ],
+        [
+          "2029-03-09",
+          "2029-03-09"
+        ],
+        [
+          "2029-03-28",
+          "2029-04-06"
+        ],
+        [
+          "2029-04-30",
+          "2029-04-30"
+        ],
+        [
+          "2029-05-11",
+          "2029-05-11"
+        ],
+        [
+          "2029-05-18",
+          "2029-05-22"
+        ],
+        [
+          "2029-06-18",
+          "2029-07-28"
+        ],
+        [
+          "2029-10-22",
+          "2029-10-27"
+        ],
+        [
+          "2029-10-29",
+          "2029-10-29"
+        ],
+        [
+          "2029-10-30",
+          "2029-10-30"
+        ],
+        [
+          "2029-12-21",
+          "2030-01-04"
+        ],
+        [
+          "2030-02-04",
+          "2030-02-15"
+        ],
+        [
+          "2030-04-17",
+          "2030-04-26"
+        ],
+        [
+          "2030-05-31",
+          "2030-05-31"
+        ],
+        [
+          "2030-06-07",
+          "2030-06-11"
+        ],
+        [
+          "2030-07-01",
+          "2030-08-10"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 41,
+      "intervalCount2027": 8,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "partial_published_and_verified_dates_only"
+    },
+    {
+      "stateCode": "NI",
+      "stateName": "Niedersachsen",
+      "canonicalDataset": "data/holidays/niedersachsen_v0_4.json",
+      "applicationDataset": "app/public/data/holidays/niedersachsen_v0_4.json",
+      "officialUrls": [
+        "https://www.mk.niedersachsen.de/download/97935/Ferienordnung_fuer_die_Schuljahre_2024_25_bis_2029_30.pdf",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2026_27.pdf",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2027_28.pdf"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-22",
+          "2026-01-05"
+        ],
+        [
+          "2026-02-02",
+          "2026-02-03"
+        ],
+        [
+          "2026-03-23",
+          "2026-04-07"
+        ],
+        [
+          "2026-05-15",
+          "2026-05-15"
+        ],
+        [
+          "2026-05-26",
+          "2026-05-26"
+        ],
+        [
+          "2026-07-02",
+          "2026-08-12"
+        ],
+        [
+          "2026-10-12",
+          "2026-10-24"
+        ],
+        [
+          "2026-12-23",
+          "2027-01-09"
+        ],
+        [
+          "2027-02-01",
+          "2027-02-02"
+        ],
+        [
+          "2027-03-22",
+          "2027-04-03"
+        ],
+        [
+          "2027-05-07",
+          "2027-05-07"
+        ],
+        [
+          "2027-05-18",
+          "2027-05-18"
+        ],
+        [
+          "2027-07-08",
+          "2027-08-18"
+        ],
+        [
+          "2027-10-16",
+          "2027-10-30"
+        ],
+        [
+          "2027-12-23",
+          "2028-01-08"
+        ],
+        [
+          "2028-01-31",
+          "2028-02-01"
+        ],
+        [
+          "2028-04-10",
+          "2028-04-22"
+        ],
+        [
+          "2028-05-26",
+          "2028-05-26"
+        ],
+        [
+          "2028-06-06",
+          "2028-06-06"
+        ],
+        [
+          "2028-07-20",
+          "2028-08-30"
+        ],
+        [
+          "2028-10-02",
+          "2028-10-02"
+        ],
+        [
+          "2028-10-23",
+          "2028-11-04"
+        ],
+        [
+          "2028-12-27",
+          "2029-01-06"
+        ],
+        [
+          "2029-02-01",
+          "2029-02-02"
+        ],
+        [
+          "2029-03-19",
+          "2029-04-03"
+        ],
+        [
+          "2029-04-30",
+          "2029-04-30"
+        ],
+        [
+          "2029-05-11",
+          "2029-05-11"
+        ],
+        [
+          "2029-05-22",
+          "2029-05-22"
+        ],
+        [
+          "2029-07-19",
+          "2029-08-29"
+        ],
+        [
+          "2029-10-04",
+          "2029-10-05"
+        ],
+        [
+          "2029-10-22",
+          "2029-11-02"
+        ],
+        [
+          "2029-12-21",
+          "2030-01-05"
+        ],
+        [
+          "2030-01-31",
+          "2030-02-01"
+        ],
+        [
+          "2030-04-08",
+          "2030-04-23"
+        ],
+        [
+          "2030-05-31",
+          "2030-05-31"
+        ],
+        [
+          "2030-06-11",
+          "2030-06-11"
+        ],
+        [
+          "2030-07-11",
+          "2030-08-21"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 37,
+      "intervalCount2027": 8,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "partial_published_and_verified_dates_only"
+    },
+    {
+      "stateCode": "NW",
+      "stateName": "Nordrhein-Westfalen",
+      "canonicalDataset": "data/holidays/nrw_v0_3.json",
+      "applicationDataset": "app/public/data/holidays/nrw_v0_3.json",
+      "officialUrls": [
+        "https://www.schulministerium.nrw/service/ferienordnung-nrw-bis-2029-30",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2026_27.pdf",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2027_28.pdf"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-22",
+          "2026-01-06"
+        ],
+        [
+          "2026-03-30",
+          "2026-04-11"
+        ],
+        [
+          "2026-05-26",
+          "2026-05-26"
+        ],
+        [
+          "2026-07-20",
+          "2026-09-01"
+        ],
+        [
+          "2026-10-17",
+          "2026-10-31"
+        ],
+        [
+          "2026-12-23",
+          "2027-01-06"
+        ],
+        [
+          "2027-03-22",
+          "2027-04-03"
+        ],
+        [
+          "2027-05-18",
+          "2027-05-18"
+        ],
+        [
+          "2027-07-19",
+          "2027-08-31"
+        ],
+        [
+          "2027-10-23",
+          "2027-11-06"
+        ],
+        [
+          "2027-12-24",
+          "2028-01-08"
+        ],
+        [
+          "2028-04-10",
+          "2028-04-22"
+        ],
+        [
+          "2028-07-10",
+          "2028-08-22"
+        ],
+        [
+          "2028-10-23",
+          "2028-11-04"
+        ],
+        [
+          "2028-12-21",
+          "2029-01-05"
+        ],
+        [
+          "2029-03-26",
+          "2029-04-07"
+        ],
+        [
+          "2029-05-22",
+          "2029-05-22"
+        ],
+        [
+          "2029-07-02",
+          "2029-08-14"
+        ],
+        [
+          "2029-10-15",
+          "2029-10-27"
+        ],
+        [
+          "2029-12-20",
+          "2030-01-04"
+        ],
+        [
+          "2030-04-15",
+          "2030-04-27"
+        ],
+        [
+          "2030-06-24",
+          "2030-08-06"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 22,
+      "intervalCount2027": 6,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "partial_published_and_verified_dates_only"
+    },
+    {
+      "stateCode": "RP",
+      "stateName": "Rheinland-Pfalz",
+      "canonicalDataset": "data/holidays/rheinland_pfalz_v0_4.json",
+      "applicationDataset": "app/public/data/holidays/rheinland_pfalz_v0_4.json",
+      "officialUrls": [
+        "https://bm.rlp.de/service/ferientermine/",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2026_27.pdf",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2027_28.pdf",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/Sommerferienregelung_2025-2030_2022-09-21.pdf"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-22",
+          "2026-01-07"
+        ],
+        [
+          "2026-03-30",
+          "2026-04-10"
+        ],
+        [
+          "2026-06-29",
+          "2026-08-07"
+        ],
+        [
+          "2026-10-05",
+          "2026-10-16"
+        ],
+        [
+          "2026-12-23",
+          "2027-01-08"
+        ],
+        [
+          "2027-03-22",
+          "2027-04-02"
+        ],
+        [
+          "2027-06-28",
+          "2027-08-06"
+        ],
+        [
+          "2027-10-04",
+          "2027-10-15"
+        ],
+        [
+          "2027-12-23",
+          "2028-01-07"
+        ],
+        [
+          "2028-04-10",
+          "2028-04-21"
+        ],
+        [
+          "2028-07-03",
+          "2028-08-11"
+        ],
+        [
+          "2028-10-09",
+          "2028-10-20"
+        ],
+        [
+          "2028-12-21",
+          "2029-01-08"
+        ],
+        [
+          "2029-03-26",
+          "2029-04-06"
+        ],
+        [
+          "2029-07-16",
+          "2029-08-24"
+        ],
+        [
+          "2029-10-22",
+          "2029-11-02"
+        ],
+        [
+          "2029-12-24",
+          "2030-01-09"
+        ],
+        [
+          "2030-04-15",
+          "2030-04-30"
+        ],
+        [
+          "2030-07-22",
+          "2030-08-30"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 19,
+      "intervalCount2027": 5,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "partial_published_and_verified_dates_only"
+    },
+    {
+      "stateCode": "SL",
+      "stateName": "Saarland",
+      "canonicalDataset": "data/holidays/saarland_v0_4.json",
+      "applicationDataset": "app/public/data/holidays/saarland_v0_4.json",
+      "officialUrls": [
+        "https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Bildungsserver/allgemeine-informationen/ferienordnung_ab_2024_amtsblatt.pdf?__blob=publicationFile&v=1",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2026_27.pdf",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2027_28.pdf"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-22",
+          "2026-01-02"
+        ],
+        [
+          "2026-02-16",
+          "2026-02-20"
+        ],
+        [
+          "2026-04-07",
+          "2026-04-17"
+        ],
+        [
+          "2026-06-29",
+          "2026-08-07"
+        ],
+        [
+          "2026-10-05",
+          "2026-10-16"
+        ],
+        [
+          "2026-12-21",
+          "2026-12-31"
+        ],
+        [
+          "2027-02-08",
+          "2027-02-12"
+        ],
+        [
+          "2027-03-30",
+          "2027-04-09"
+        ],
+        [
+          "2027-06-28",
+          "2027-08-06"
+        ],
+        [
+          "2027-10-04",
+          "2027-10-15"
+        ],
+        [
+          "2027-12-20",
+          "2027-12-31"
+        ],
+        [
+          "2028-02-21",
+          "2028-02-29"
+        ],
+        [
+          "2028-04-12",
+          "2028-04-21"
+        ],
+        [
+          "2028-07-03",
+          "2028-08-11"
+        ],
+        [
+          "2028-10-09",
+          "2028-10-20"
+        ],
+        [
+          "2028-12-20",
+          "2029-01-02"
+        ],
+        [
+          "2029-02-12",
+          "2029-02-16"
+        ],
+        [
+          "2029-03-26",
+          "2029-04-06"
+        ],
+        [
+          "2029-05-22",
+          "2029-05-25"
+        ],
+        [
+          "2029-07-16",
+          "2029-08-24"
+        ],
+        [
+          "2029-10-22",
+          "2029-11-02"
+        ],
+        [
+          "2029-12-21",
+          "2030-01-04"
+        ],
+        [
+          "2030-02-25",
+          "2030-03-05"
+        ],
+        [
+          "2030-04-15",
+          "2030-04-26"
+        ],
+        [
+          "2030-07-22",
+          "2030-08-30"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 25,
+      "intervalCount2027": 5,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "partial_published_and_verified_dates_only"
+    },
+    {
+      "stateCode": "SN",
+      "stateName": "Sachsen",
+      "canonicalDataset": "data/holidays/sachsen_v0_4.json",
+      "applicationDataset": "app/public/data/holidays/sachsen_v0_4.json",
+      "officialUrls": [
+        "https://www.schule.sachsen.de/schuljahrestermine-4793.html",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2026_27.pdf",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2027_28.pdf"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-22",
+          "2026-01-02"
+        ],
+        [
+          "2026-02-09",
+          "2026-02-21"
+        ],
+        [
+          "2026-04-03",
+          "2026-04-10"
+        ],
+        [
+          "2026-05-15",
+          "2026-05-15"
+        ],
+        [
+          "2026-07-04",
+          "2026-08-14"
+        ],
+        [
+          "2026-10-12",
+          "2026-10-24"
+        ],
+        [
+          "2026-12-23",
+          "2027-01-02"
+        ],
+        [
+          "2027-02-08",
+          "2027-02-19"
+        ],
+        [
+          "2027-03-26",
+          "2027-04-02"
+        ],
+        [
+          "2027-05-07",
+          "2027-05-07"
+        ],
+        [
+          "2027-05-15",
+          "2027-05-18"
+        ],
+        [
+          "2027-07-10",
+          "2027-08-20"
+        ],
+        [
+          "2027-10-11",
+          "2027-10-23"
+        ],
+        [
+          "2027-12-23",
+          "2028-01-01"
+        ],
+        [
+          "2028-02-14",
+          "2028-02-26"
+        ],
+        [
+          "2028-04-14",
+          "2028-04-22"
+        ],
+        [
+          "2028-05-26",
+          "2028-05-26"
+        ],
+        [
+          "2028-07-22",
+          "2028-09-01"
+        ],
+        [
+          "2028-10-23",
+          "2028-11-03"
+        ],
+        [
+          "2028-12-23",
+          "2029-01-03"
+        ],
+        [
+          "2029-02-05",
+          "2029-02-16"
+        ],
+        [
+          "2029-03-29",
+          "2029-04-06"
+        ],
+        [
+          "2029-05-11",
+          "2029-05-11"
+        ],
+        [
+          "2029-05-19",
+          "2029-05-22"
+        ],
+        [
+          "2029-07-21",
+          "2029-08-31"
+        ],
+        [
+          "2029-10-22",
+          "2029-11-02"
+        ],
+        [
+          "2029-12-22",
+          "2030-01-04"
+        ],
+        [
+          "2030-02-18",
+          "2030-03-01"
+        ],
+        [
+          "2030-04-19",
+          "2030-04-26"
+        ],
+        [
+          "2030-05-31",
+          "2030-05-31"
+        ],
+        [
+          "2030-06-08",
+          "2030-06-11"
+        ],
+        [
+          "2030-07-13",
+          "2030-08-23"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 32,
+      "intervalCount2027": 8,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "partial_published_and_verified_dates_only"
+    },
+    {
+      "stateCode": "ST",
+      "stateName": "Sachsen-Anhalt",
+      "canonicalDataset": "data/holidays/sachsen_anhalt_v0_4.json",
+      "applicationDataset": "app/public/data/holidays/sachsen_anhalt_v0_4.json",
+      "officialUrls": [
+        "https://mb.sachsen-anhalt.de/api/media/Ferientermine_2024_bis_2030.pdf?collection=document",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2026_27.pdf",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2027_28.pdf"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-22",
+          "2026-01-05"
+        ],
+        [
+          "2026-01-31",
+          "2026-02-06"
+        ],
+        [
+          "2026-03-30",
+          "2026-04-04"
+        ],
+        [
+          "2026-05-26",
+          "2026-05-29"
+        ],
+        [
+          "2026-07-04",
+          "2026-08-14"
+        ],
+        [
+          "2026-10-19",
+          "2026-10-30"
+        ],
+        [
+          "2026-12-21",
+          "2027-01-02"
+        ],
+        [
+          "2027-02-01",
+          "2027-02-06"
+        ],
+        [
+          "2027-03-22",
+          "2027-03-27"
+        ],
+        [
+          "2027-05-15",
+          "2027-05-22"
+        ],
+        [
+          "2027-07-10",
+          "2027-08-20"
+        ],
+        [
+          "2027-10-18",
+          "2027-10-23"
+        ],
+        [
+          "2027-12-20",
+          "2027-12-31"
+        ],
+        [
+          "2028-02-07",
+          "2028-02-12"
+        ],
+        [
+          "2028-04-10",
+          "2028-04-22"
+        ],
+        [
+          "2028-06-03",
+          "2028-06-10"
+        ],
+        [
+          "2028-07-22",
+          "2028-09-01"
+        ],
+        [
+          "2028-10-02",
+          "2028-10-02"
+        ],
+        [
+          "2028-10-30",
+          "2028-11-03"
+        ],
+        [
+          "2028-12-21",
+          "2029-01-02"
+        ],
+        [
+          "2029-02-05",
+          "2029-02-10"
+        ],
+        [
+          "2029-03-26",
+          "2029-03-31"
+        ],
+        [
+          "2029-04-30",
+          "2029-04-30"
+        ],
+        [
+          "2029-05-11",
+          "2029-05-25"
+        ],
+        [
+          "2029-07-21",
+          "2029-08-31"
+        ],
+        [
+          "2029-10-29",
+          "2029-11-02"
+        ],
+        [
+          "2029-12-21",
+          "2030-01-05"
+        ],
+        [
+          "2030-02-04",
+          "2030-02-08"
+        ],
+        [
+          "2030-04-08",
+          "2030-04-20"
+        ],
+        [
+          "2030-05-31",
+          "2030-05-31"
+        ],
+        [
+          "2030-06-03",
+          "2030-06-08"
+        ],
+        [
+          "2030-07-13",
+          "2030-08-23"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 32,
+      "intervalCount2027": 7,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "partial_published_and_verified_dates_only"
+    },
+    {
+      "stateCode": "SH",
+      "stateName": "Schleswig-Holstein",
+      "canonicalDataset": "data/holidays/schleswig_holstein_v0_4.json",
+      "applicationDataset": "app/public/data/holidays/schleswig_holstein_v0_4.json",
+      "officialUrls": [
+        "https://www.schleswig-holstein.de/DE/landesregierung/themen/bildung-hochschulen/ferientermine",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2026_27.pdf",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2027_28.pdf"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-19",
+          "2026-01-06"
+        ],
+        [
+          "2026-03-26",
+          "2026-04-10"
+        ],
+        [
+          "2026-05-15",
+          "2026-05-15"
+        ],
+        [
+          "2026-07-04",
+          "2026-08-15"
+        ],
+        [
+          "2026-10-12",
+          "2026-10-24"
+        ],
+        [
+          "2026-12-21",
+          "2027-01-06"
+        ],
+        [
+          "2027-03-30",
+          "2027-04-10"
+        ],
+        [
+          "2027-05-07",
+          "2027-05-07"
+        ],
+        [
+          "2027-07-03",
+          "2027-08-14"
+        ],
+        [
+          "2027-10-11",
+          "2027-10-23"
+        ],
+        [
+          "2027-12-23",
+          "2028-01-08"
+        ],
+        [
+          "2028-04-03",
+          "2028-04-15"
+        ],
+        [
+          "2028-05-26",
+          "2028-05-26"
+        ],
+        [
+          "2028-06-24",
+          "2028-08-04"
+        ],
+        [
+          "2028-10-16",
+          "2028-10-30"
+        ],
+        [
+          "2028-12-21",
+          "2029-01-05"
+        ],
+        [
+          "2029-03-23",
+          "2029-04-06"
+        ],
+        [
+          "2029-05-11",
+          "2029-05-11"
+        ],
+        [
+          "2029-06-23",
+          "2029-08-03"
+        ],
+        [
+          "2029-10-08",
+          "2029-10-19"
+        ],
+        [
+          "2029-12-21",
+          "2030-01-08"
+        ],
+        [
+          "2030-04-08",
+          "2030-04-20"
+        ],
+        [
+          "2030-05-31",
+          "2030-05-31"
+        ],
+        [
+          "2030-07-08",
+          "2030-08-17"
+        ],
+        [
+          "2030-10-14",
+          "2030-10-25"
+        ],
+        [
+          "2030-12-20",
+          "2031-01-06"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 26,
+      "intervalCount2027": 6,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "both_touching_school_years_verified"
+    },
+    {
+      "stateCode": "TH",
+      "stateName": "Thüringen",
+      "canonicalDataset": "data/holidays/thueringen_v0_4.json",
+      "applicationDataset": "app/public/data/holidays/thueringen_v0_4.json",
+      "officialUrls": [
+        "https://bildung.thueringen.de/fileadmin/ministerium/amtsblatt/2022/Amtsblatt_12_2022.pdf",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2026_27.pdf",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2027_28.pdf"
+      ],
+      "expectedDatePairs": [
+        [
+          "2025-12-22",
+          "2026-01-03"
+        ],
+        [
+          "2026-02-16",
+          "2026-02-21"
+        ],
+        [
+          "2026-04-07",
+          "2026-04-17"
+        ],
+        [
+          "2026-05-15",
+          "2026-05-15"
+        ],
+        [
+          "2026-07-04",
+          "2026-08-14"
+        ],
+        [
+          "2026-10-12",
+          "2026-10-24"
+        ],
+        [
+          "2026-12-23",
+          "2027-01-02"
+        ],
+        [
+          "2027-02-01",
+          "2027-02-06"
+        ],
+        [
+          "2027-03-22",
+          "2027-04-03"
+        ],
+        [
+          "2027-05-07",
+          "2027-05-07"
+        ],
+        [
+          "2027-07-10",
+          "2027-08-20"
+        ],
+        [
+          "2027-10-09",
+          "2027-10-23"
+        ],
+        [
+          "2027-12-23",
+          "2027-12-31"
+        ],
+        [
+          "2028-02-07",
+          "2028-02-12"
+        ],
+        [
+          "2028-04-03",
+          "2028-04-15"
+        ],
+        [
+          "2028-05-26",
+          "2028-05-26"
+        ],
+        [
+          "2028-07-22",
+          "2028-09-01"
+        ],
+        [
+          "2028-10-23",
+          "2028-11-03"
+        ],
+        [
+          "2028-12-23",
+          "2029-01-05"
+        ],
+        [
+          "2029-02-12",
+          "2029-02-17"
+        ],
+        [
+          "2029-03-26",
+          "2029-04-07"
+        ],
+        [
+          "2029-05-11",
+          "2029-05-11"
+        ],
+        [
+          "2029-07-21",
+          "2029-08-31"
+        ],
+        [
+          "2029-10-22",
+          "2029-11-03"
+        ],
+        [
+          "2029-12-22",
+          "2030-01-04"
+        ],
+        [
+          "2030-02-11",
+          "2030-02-16"
+        ],
+        [
+          "2030-04-08",
+          "2030-04-20"
+        ],
+        [
+          "2030-05-31",
+          "2030-05-31"
+        ],
+        [
+          "2030-07-13",
+          "2030-08-23"
+        ]
+      ],
+      "uniqueIntervalCount2026To2030": 29,
+      "intervalCount2027": 7,
+      "comparisonResult": "matches_canonical_and_application_date_pairs",
+      "coverage2030": "partial_published_and_verified_dates_only"
+    }
+  ],
+  "changes": [
+    {
+      "id": "rp-summer-2030",
+      "stateCode": "RP",
+      "change": "Added missing published summer holiday interval to canonical data, application data and source CSV.",
+      "startDate": "2030-07-22",
+      "endDate": "2030-08-30",
+      "officialUrls": [
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/Sommerferienregelung_2025-2030_2022-09-21.pdf"
+      ],
+      "presentation": "German and English source sections expose the KMK summer schedule and verification date 2026-12-01."
+    },
+    {
+      "id": "sh-island-autumn-2029",
+      "stateCode": "SH",
+      "change": "Replaced blanket one-week-earlier wording with the year-specific island exception.",
+      "standardStartDate": "2029-10-08",
+      "regionalStartDate": "2029-09-28",
+      "regionalEndDate": "2029-10-19",
+      "regions": [
+        "Sylt",
+        "Föhr",
+        "Amrum",
+        "Helgoland",
+        "Halligen"
+      ],
+      "officialUrls": [
+        "https://www.schleswig-holstein.de/DE/landesregierung/themen/bildung-hochschulen/ferientermine"
+      ],
+      "standardDateDataChanged": false
+    },
+    {
+      "id": "hb-school-choice",
+      "stateCode": "HB",
+      "change": "Added a school-choice caveat beside affected day-after-Ascension rows, based on ordinance section 2.",
+      "affectedDates": [
+        "2026-05-15",
+        "2027-05-07",
+        "2028-05-26",
+        "2029-05-11",
+        "2030-05-31"
+      ],
+      "officialUrls": [
+        "https://www.transparenz.bremen.de/metainformationen/verordnung-ueber-die-ferien-fuer-die-schulender-stadtgemeinden-bremen-und-bremerhaven-fuer-die-schuljahre-2024-2025-bis-2029-2030-vom-1-november-2022-186886?template=20_gp_ifg_meta_detail_d"
+      ]
+    },
+    {
+      "id": "weekday-assumption",
+      "change": "Explained the Monday-to-Friday school-week assumption used for connected-free-time calculations; school-specific schedules can differ."
+    },
+    {
+      "id": "english-permanent-calendar-links",
+      "change": "Corrected permanent calendar links on all 80 English state/year pages to keep the English calendar locale."
+    },
+    {
+      "id": "calendar-popup-close",
+      "change": "Fixed closing the calendar detail popup."
+    },
+    {
+      "id": "calendar-label-contrast",
+      "change": "Improved weekday and weekend label contrast."
+    }
+  ],
+  "limitations": [
+    {
+      "id": "2030-coverage",
+      "detail": "The 2026–2030 overlap window does not imply complete publication of every 2030 holiday. Schleswig-Holstein has verified data for both school years touching 2030; the other 15 states remain partial. Missing dates do not mean that no holidays occur."
+    },
+    {
+      "id": "saarland-access",
+      "detail": "Official Saarland Amtsblatt of 2023-02-02, page 159, checked using indexed primary-source text; direct PDF access returned HTTP 403.",
+      "officialUrls": [
+        "https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Bildungsserver/allgemeine-informationen/ferienordnung_ab_2024_amtsblatt.pdf?__blob=publicationFile&v=1"
+      ]
+    },
+    {
+      "id": "thueringen-access",
+      "detail": "Official Thüringen Amtsblatt 12/2022, section 2029/2030 on page 7, checked using indexed primary-source text; direct access was blocked by a CAPTCHA. Dates through summer 2029 also match KMK 2028/29.",
+      "officialUrls": [
+        "https://bildung.thueringen.de/fileadmin/ministerium/amtsblatt/2022/Amtsblatt_12_2022.pdf",
+        "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2028_29.pdf"
+      ]
+    },
+    {
+      "id": "schleswig-holstein-precedence",
+      "detail": "Current state text takes precedence over older aggregate calendar snapshots.",
+      "officialUrls": [
+        "https://www.schleswig-holstein.de/DE/landesregierung/themen/bildung-hochschulen/ferientermine"
+      ]
+    },
+    {
+      "id": "mv-amendment",
+      "detail": "Original ordinance must be read with the amendment of 2025-08-06; superseded date ranges were not used.",
+      "officialUrls": [
+        "https://www.regierung-mv.de/serviceassistent/download?id=1650721#page=4",
+        "https://www.regierung-mv.de/serviceassistent/download?id=1681582#page=8"
+      ]
+    },
+    {
+      "id": "ui-coverage",
+      "detail": "Manual UI checks cover the stated desktop scenarios, not every browser or physical mobile device."
+    },
+    {
+      "id": "pdf-build",
+      "detail": "The full local build and newly generated PDF validation remain incomplete pending PR CI because the required Chromium executable is unavailable."
+    }
+  ],
+  "validation": {
+    "dateFixture": {
+      "status": "pass",
+      "assertions": [
+        "Expected date pairs equal canonical default-calendar date pairs for all 16 states.",
+        "Expected date pairs equal mirrored application default-calendar date pairs for all 16 states.",
+        "The 2027 subset equals the independently checked 2027 fixtures.",
+        "Counts are 474 unique per-state intervals, including 110 overlapping 2027."
+      ]
+    },
+    "liveBaseline": {
+      "timing": "Before the changes in this audit; not verification of deployment of the changes.",
+      "stateYearHtmlPages": 160,
+      "successfulStateYearHtmlResponses": 160,
+      "additionalInternalUrls": 301,
+      "successfulAdditionalInternalResponses": 301,
+      "structuralErrors": [],
+      "checks": [
+        "self canonical",
+        "de/en hreflang targets",
+        "single H1",
+        "nonempty title and meta description",
+        "12 months",
+        "unique element ids",
+        "date and section anchors resolve locally",
+        "JSON-LD parse where present",
+        "image alt and dimensions"
+      ],
+      "sitemapStateYearUrlsMissing": 0,
+      "existingPdfResponses": {
+        "count": 80,
+        "mimeType": "application/pdf",
+        "limitation": "Response and MIME checks do not certify newly regenerated PDF content."
+      }
+    },
+    "local": {
+      "dataStructure": {
+        "status": "pass",
+        "holidayRecords": 502,
+        "publicHolidayRecords": 891,
+        "limitation": "Structural validation counts are distinct from the 474 independently reconciled official holiday date intervals; the 891 public-holiday records were not all independently checked against official date sources in this audit."
+      },
+      "nodeTests": {
+        "status": "pass",
+        "count": 114
+      },
+      "eslint": {
+        "status": "pass"
+      },
+      "staticApi": {
+        "status": "pass",
+        "stateYearEndpoints": 80
+      },
+      "subscriptions": {
+        "status": "pass",
+        "stateFeeds": 16
+      },
+      "viteBuild": {
+        "status": "pass"
+      },
+      "homeLanguageChecks": {
+        "status": "pass"
+      },
+      "fullBuildAndPdfDependentGates": {
+        "status": "blocked_locally_pending_pr_ci",
+        "reason": "Required Chromium executable is unavailable for local PDF generation. The full checked build and PDF-dependent validation gates are not complete locally.",
+        "nextStep": "Run the complete build and PDF-dependent checks in PR CI."
+      }
+    },
+    "manualUi": [
+      {
+        "check": "English permanent calendar bookmark and calendar popup close",
+        "status": "pass",
+        "environment": "Desktop browser"
+      },
+      {
+        "check": "Rheinland-Pfalz 2030 calendar and click behavior at 390px",
+        "status": "pass",
+        "environment": "390px-wide iframe in a desktop browser; not an actual mobile-device test"
+      }
+    ]
+  }
+}

@@ -112,7 +112,7 @@ function getEventsForStateAndYear({ holidayIndex, code, year }) {
     .sort((a, b) => a.startDate.localeCompare(b.startDate));
 }
 
-function getSchoolHolidaySourceForState({ holidayIndex, code }) {
+function getSchoolHolidaySourceForState({ holidayIndex, code, events = [] }) {
   const dataset = holidayIndex.datasets?.find((item) => {
     return item.bundeslandCode === code;
   });
@@ -126,7 +126,25 @@ function getSchoolHolidaySourceForState({ holidayIndex, code }) {
       dataset,
     );
 
-  return datasetJson?.sources?.[0] || null;
+  const primarySource = datasetJson?.sources?.[0];
+  if (!primarySource) return null;
+  return {
+    ...primarySource,
+    additionalSources: datasetJson.sources.slice(1).filter((source) =>
+      events.some((event) => event.sourceUrl === source.sourceUrl)),
+  };
+}
+
+function additionalSchoolHolidaySourcesHtml(source, locale = "de") {
+  return (source?.additionalSources || []).map((additional) =>
+    '<p class="gold-additional-source"><strong>' +
+    (locale === "en" ? "Additional official source: " : "Zusätzliche offizielle Quelle: ") +
+    '</strong><a href="' + escapeHtml(additional.sourceUrl) + '">' +
+    escapeHtml(additional.sourceName) + ' — ' + escapeHtml(additional.legalTitle) + '</a>' +
+    (additional.lastCheckedAt
+      ? '<br>' + (locale === "en" ? "Source last checked: " : "Zuletzt geprüft: ") +
+        escapeHtml(additional.lastCheckedAt) : '') + '</p>'
+  ).join("\n");
 }
 
 
@@ -531,6 +549,14 @@ function getConnectedFreePeriodWithSchoolEvents(
   };
 }
 
+function schoolSpecificPeriodNote(event, locale = "de") {
+  if (event.bundeslandCode !== "HB" || event.type !== "ascension" ||
+      event.startDate < "2026-01-01" || event.startDate > "2030-12-31") return "";
+  return locale === "en"
+    ? "The school conference may choose a different movable holiday. This date applies if no alternative is set; check your school's calendar."
+    : "Die Schulkonferenz kann den beweglichen Ferientag abweichend festlegen. Dieser Termin gilt, wenn kein anderer bestimmt wurde; bitte den Ferienplan der eigenen Schule prüfen.";
+}
+
 function stateYearGoldPeriodRowsHtml({
   events,
   publicHolidays,
@@ -573,8 +599,8 @@ function stateYearGoldPeriodRowsHtml({
           event.endDate,
         );
 
-      const note =
-        periodNote(event);
+      const note = [periodNote(event), schoolSpecificPeriodNote(event)]
+        .filter(Boolean).join(" ");
 
       const eventId =
         `termin-${String(event.id || event.type)
@@ -741,6 +767,7 @@ function stateYearGoldSourceHtml({
               }
             </div>
           </div>
+${additionalSchoolHolidaySourcesHtml(source)}
           <p class="gold-source-note">
             Schul- oder ortsspezifische Abweichungen sind nicht
             Bestandteil dieser landesweiten Standardübersicht.
@@ -2664,6 +2691,8 @@ ${bayern2027PeriodRowsHtml(events, publicHolidays)}
             </div>
           </div>
           <p class="gold-calculation-note">
+            Die Berechnung setzt eine Schulwoche von Montag bis Freitag voraus.
+            Abweichenden Samstagsunterricht bitte bei der Schule prüfen.
             Angegeben werden Kalendertage, nicht die Zahl der ausgefallenen
             Unterrichtstage. Regionale und lokale Feiertage werden für diese
             Standardberechnung nicht berücksichtigt.
@@ -2950,7 +2979,7 @@ function stateYearVisualCalendarHtml({ events, name, code, year, locale = "de" }
     '<span>' + (en
       ? 'Klaree’s tip: Open this state link and save it as a browser bookmark. It always opens the current year.'
       : 'Klarees Tipp: Öffne diesen Bundesland-Link und speichere ihn als Lesezeichen. Er führt immer zum aktuellen Jahr.') +
-    '</span><a href="/?state=' + encodeURIComponent(code) + '">' +
+    '</span><a href="' + (en ? '/en/calendar.html' : '/') + '?state=' + encodeURIComponent(code) + '">' +
     (en ? 'Open permanent state calendar' : 'Dauerhaften Bundesland-Kalender öffnen') +
     '</a><a class="sf-year-ios-link" href="https://apps.apple.com/de/app/schulferienklar/id6811993088"' +
     ' target="_blank" rel="noopener noreferrer">' +
@@ -3180,6 +3209,8 @@ ${indentGoldText(
             </div>
           </div>
           <p class="gold-calculation-note">
+            Die Berechnung setzt eine Schulwoche von Montag bis Freitag voraus.
+            Abweichenden Samstagsunterricht bitte bei der Schule prüfen.
 ${indentGoldText(
   calculationNoteText,
   12,
@@ -5431,6 +5462,8 @@ ${stateYearGoldPeriodRowsHtml({
           </div>
 
           <p class="gold-calculation-note">
+            Die Berechnung setzt eine Schulwoche von Montag bis Freitag voraus.
+            Abweichenden Samstagsunterricht bitte bei der Schule prüfen.
             Angegeben werden Kalendertage, nicht die Zahl
             der ausgefallenen Unterrichtstage.
             Bewegliche Ferientage und unterrichtsfreie
@@ -7392,12 +7425,10 @@ ${schoolFreeEvents
   const highlightsHtml =
     highlights
       .map((highlight) => {
-        const paragraphs =
-          Array.isArray(
-            highlight.paragraphs,
-          )
-            ? highlight.paragraphs
-            : [];
+        const yearParagraphs = highlight.paragraphsByYear?.[String(year)];
+        const paragraphs = Array.isArray(yearParagraphs)
+          ? yearParagraphs
+          : Array.isArray(highlight.paragraphs) ? highlight.paragraphs : [];
 
         return `            <div>
               <h3>${escapeHtml(highlight.title)}</h3>
@@ -7816,6 +7847,7 @@ function stateYearPlanningDetailsHtml({ code, name, year, events }) {
         <section id="berechnung" class="gold-section">
           <h2>Was „zusammenhängend frei“ bedeutet</h2>
           <p>Zum erfassten offiziellen Ferienzeitraum addiert Schulferienklar nur direkt angrenzende Samstage, Sonntage und landesweit geltende gesetzliche Feiertage. Die Zahl zeigt Kalendertage, nicht ausgefallene Unterrichtstage.</p>
+          <p>Die Berechnung setzt eine Schulwoche von Montag bis Freitag voraus. Abweichenden Samstagsunterricht bitte bei der Schule prüfen.</p>
           <p>Regionale Feiertage, bewegliche Ferientage und schulspezifische Abweichungen werden nicht automatisch eingerechnet. Die Berechnung ergänzt keine fehlenden Ferien.</p>
         </section>`;
 }
@@ -7858,7 +7890,7 @@ function pageTemplate({
 
   const title = `Schulferien ${name} ${year} – Schulferienklar`;
   const description = `Schulferien ${name} ${year}: erfasste Termine, zusammenhängende freie Tage, offizieller Datenstand und Jahreskalender mit PDF und ICS.`;
-  const source = getSchoolHolidaySourceForState({ holidayIndex, code });
+  const source = getSchoolHolidaySourceForState({ holidayIndex, code, events });
   // Link to the authority's overview rather than a fragile PDF asset URL.
   const pageSource = source?.sourceUrl?.endsWith(".pdf") && source.secondarySourceUrl
     ? { ...source, sourceUrl: source.secondarySourceUrl, secondarySourceUrl: null }
@@ -8149,7 +8181,7 @@ function englishStateYearPage({ slug, name, englishName, code, year, events }) {
   const enUrl = englishStateYearUrl(englishName, year);
   const deUrl = "/schulferien-" + slug + "-" + year + ".html";
   const base = "https://www.schulferienklar.de";
-  const source = getSchoolHolidaySourceForState({ holidayIndex, code });
+  const source = getSchoolHolidaySourceForState({ holidayIndex, code, events });
   const publicHolidays = getPublicHolidaysAroundYear({
     publicHolidayIndex, code, year,
   });
@@ -8168,9 +8200,11 @@ function englishStateYearPage({ slug, name, englishName, code, year, events }) {
       .toLowerCase().replace(/[^a-z0-9-]+/g, "-");
     const connected = getConnectedFreePeriod(event, publicHolidays);
     const dayCount = daysInclusive(event.startDate, event.endDate);
+    const schoolNote = schoolSpecificPeriodNote(event, "en");
     return '<li class="gold-period-row" id="' + target + '">' +
       '<div class="gold-period-name"><strong>' + label + '</strong>' +
       (event.status === "partial" ? '<small>Partial published data</small>' : '') +
+      (schoolNote ? '<small>' + escapeHtml(schoolNote) + '</small>' : '') +
       '</div><div class="gold-period-value"><span>Official holiday dates</span>' +
       '<strong>' + englishFormatDate(event.startDate) + ' – ' +
       englishFormatDate(event.endDate) + '</strong>' +
@@ -8195,6 +8229,14 @@ function englishStateYearPage({ slug, name, englishName, code, year, events }) {
       'verified. An unmarked date does not automatically mean school is open.</p>'
     : '<p class="sf-year-coverage">Dates currently included in the official state dataset ' +
       'for the relevant school years are listed below.</p>';
+  const regionalNote = code === "SH"
+    ? '<p><strong>Sylt, Föhr, Amrum, Helgoland and the Halligen:</strong> ' +
+      'Summer holidays generally end one week earlier than the statewide dates. ' +
+      (year === 2029
+        ? 'The 2029 autumn holidays run from 28 Sep to 19 Oct 2029 under a specific annual rule. '
+        : 'Autumn holidays generally begin one week earlier. ') +
+      'These regional dates are not included in the statewide calendar above.</p>'
+    : '';
 
   return '<!doctype html><html lang="en"><head>' +
     '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
@@ -8235,6 +8277,8 @@ function englishStateYearPage({ slug, name, englishName, code, year, events }) {
       '<p>No holiday dates have been recorded in this dataset for this year yet.</p>') +
     '</section><section id="how-it-works" class="gold-section">' +
     '<h2>What does “with adjacent days off” mean?</h2>' +
+    '<p>The calculation assumes a Monday-to-Friday school week. Check with your school ' +
+    'if it has Saturday lessons or a different weekly schedule.</p>' +
     '<div class="gold-explanation-grid"><div><strong>Official dates</strong>' +
     '<p>Start and end dates taken from the state-level school holiday source.</p></div>' +
     '<div><strong>Connected days off</strong><p>Only directly adjoining Saturdays, ' +
@@ -8242,6 +8286,7 @@ function englishStateYearPage({ slug, name, englishName, code, year, events }) {
     'not extra official school holiday dates.</p></div></div>' +
     '<p>Individual school exceptions, locally observed public holidays and ' +
     'movable school days are not included automatically. Confirm before booking.</p>' +
+    regionalNote +
     '<p><a class="button" href="/en/calendar.html?state=' + code + '&amp;year=' + year +
     '">Open the interactive calendar</a></p></section>' +
     '<section id="source" class="gold-section"><h2>Official source and data status</h2>' +
@@ -8249,6 +8294,7 @@ function englishStateYearPage({ slug, name, englishName, code, year, events }) {
     '</p><p>' + sourceLink + '</p>' +
     (source?.lastCheckedAt ? '<p>Source last checked: ' +
       escapeHtml(source.lastCheckedAt) + '</p>' : '') +
+    additionalSchoolHolidaySourcesHtml(source, "en") +
     '</section>' +
     '<section class="gold-section"><h2>Planning a trip to Germany?</h2>' +
     '<p>School holiday dates are one part of travel planning. ' +

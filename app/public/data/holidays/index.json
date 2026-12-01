@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-09",
+  "generatedAt": "2026-12-01",
   "totalBundeslaender": 16,
-  "totalEvents": 501,
+  "totalEvents": 502,
   "datasets": [
     {
       "bundeslandCode": "BW",
@@ -239,19 +239,21 @@
       "version": "0.4",
       "jsonFile": "rheinland_pfalz_v0_4.json",
       "csvFile": "rheinland_pfalz_v0_4.csv",
-      "eventCount": 20,
+      "eventCount": 21,
       "schoolYears": [
         "2025/26",
         "2026/27",
         "2027/28",
         "2028/29",
-        "2029/30"
+        "2029/30",
+        "2030/31"
       ],
       "dateRange": {
         "startDate": "2025-07-07",
-        "endDate": "2030-04-30"
+        "endDate": "2030-08-30"
       },
       "statuses": [
+        "partial",
         "verified"
       ]
     },

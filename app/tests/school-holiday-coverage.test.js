@@ -3,6 +3,23 @@ import assert from "node:assert/strict";
 import { evaluateGoldReadiness } from "../scripts/lib/gold-readiness.mjs";
 import { nodeHolidayRepository } from "../scripts/lib/node-data-repository.mjs";
 import { getSchoolHolidayYearCoverage } from "../src/domain/school-holiday-coverage.js";
+import { STATES } from "../scripts/lib/site-config.mjs";
+
+test("the published 2030 summer schedule is included for all 16 states", () => {
+  // KMK long-term schedule, checked 2026-12-01:
+  // https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/Sommerferienregelung_2025-2030_2022-09-21.pdf
+  for (const [, , , code] of STATES) {
+    const dataset = nodeHolidayRepository.loadSchoolHolidayDataset(code);
+    const summer = dataset.holidays.find((event) =>
+      event.type === "summer" && event.startDate.startsWith("2030-"));
+    assert.ok(summer, `${code}: officially published summer 2030 is missing`);
+    assert.equal(summer.includeInDefaultCalendar, true);
+    if (code === "RP") {
+      assert.equal(summer.startDate, "2030-07-22");
+      assert.equal(summer.endDate, "2030-08-30");
+    }
+  }
+});
 
 test("browser coverage agrees with publication readiness for all 80 calendars", () => {
   for (const year of [2026, 2027, 2028, 2029, 2030]) {

@@ -31,6 +31,24 @@
       ],
       "lastCheckedAt": "2026-05-24",
       "notes": "Official Rheinland-Pfalz education ministry page lists holiday dates through 2029/30. Winterferien and Pfingstferien are shown as not present for these school years. Bewegliche Ferientage are excluded from the default dataset because they are not fixed state-wide dates."
+    },
+    {
+      "bundeslandCode": "RP",
+      "bundeslandName": "Rheinland-Pfalz",
+      "sourceName": "Kultusministerkonferenz (KMK)",
+      "sourceUrl": "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/Sommerferienregelung_2025-2030_2022-09-21.pdf",
+      "secondarySourceUrl": "https://www.kmk.org/service/ferienregelung.html",
+      "legalTitle": "Langfristige Sommerferienregelung 2025 bis 2030, Beschluss vom 09.12.2021",
+      "formats": [
+        "PDF"
+      ],
+      "trustLevel": "official",
+      "availableSchoolYears": [],
+      "longRangePartial": [
+        "Sommerferien 2030"
+      ],
+      "lastCheckedAt": "2026-12-01",
+      "notes": "Confirms Rheinland-Pfalz summer holidays from 22.07.2030 through 30.08.2030. This source does not establish a complete school-year schedule for 2030/31."
     }
   ],
   "holidays": [
@@ -453,6 +471,30 @@
       "status": "verified",
       "includeInDefaultCalendar": true,
       "notes": ""
+    },
+    {
+      "id": "rp-summer-2030-31",
+      "bundeslandCode": "RP",
+      "bundeslandName": "Rheinland-Pfalz",
+      "schoolYear": "2030/31",
+      "category": "school_holiday",
+      "type": "summer",
+      "name": {
+        "de": "Sommerferien",
+        "en": "Summer holidays"
+      },
+      "startDate": "2030-07-22",
+      "endDate": "2030-08-30",
+      "dateSemantics": "inclusive_end_date",
+      "sourceName": "Kultusministerkonferenz (KMK)",
+      "sourceUrl": "https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/Sommerferienregelung_2025-2030_2022-09-21.pdf",
+      "lastCheckedAt": "2026-12-01",
+      "status": "partial",
+      "includeInDefaultCalendar": true,
+      "notes": "Sommerferien 2030 confirmed by the official KMK long-term summer schedule. Only summer is covered for the 2030/31 school year; autumn and Christmas are not included."
     }
+  ],
+  "longRangePartial": [
+    "Sommerferien 2030"
   ]
 }

@@ -1123,7 +1123,7 @@ p {
 }
 .sf-weekday {
   padding: 3px 0 5px;
-  color: #738188;
+  color: #5d6c73;
   font-size: 0.7rem;
   font-weight: 800;
 }
@@ -1139,7 +1139,7 @@ p {
   font-weight: 550;
 }
 .sf-day-empty { visibility: hidden; }
-.sf-day-weekend { background: #f6f1e9; color: #7f7770; }
+.sf-day-weekend { background: #f6f1e9; color: #665f59; }
 .sf-day-holiday {
   color: #155d51;
   background: #c8ecdd;
@@ -1363,7 +1363,7 @@ p {
 /* Weekend beige stays visually dominant even during school breaks. */
 .sf-day.sf-day-holiday.sf-day-weekend {
   background: #f2eee7;
-  color: #7f7770;
+  color: #665f59;
   box-shadow: none;
 }
 .sf-day.sf-day-holiday.sf-day-weekend:hover,
