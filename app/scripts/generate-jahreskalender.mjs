@@ -5,6 +5,9 @@ import {
   addDaysToDateKey,
 } from "../src/domain/date.js";
 import {
+  getMonthCalendarWeeks,
+} from "../src/domain/iso-week.js";
+import {
   getSchoolEventCategoryLabel,
   isStateSchoolFreeDay,
 } from "../src/domain/event-types.js";
@@ -69,20 +72,6 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
-function parseDateKey(dateKey) {
-  const [year, month, day] = String(dateKey)
-    .split("-")
-    .map(Number);
-
-  return new Date(
-    Date.UTC(year, month - 1, day),
-  );
-}
-
-function toDateKey(date) {
-  return date.toISOString().slice(0, 10);
-}
-
 function formatDate(dateKey) {
   const [year, month, day] = String(dateKey)
     .split("-");
@@ -98,34 +87,6 @@ function inRange(
   return (
     dateKey >= startDate &&
     dateKey <= endDate
-  );
-}
-
-function isoWeek(dateKey) {
-  const date = parseDateKey(dateKey);
-  const day = date.getUTCDay() || 7;
-
-  date.setUTCDate(
-    date.getUTCDate() + 4 - day,
-  );
-
-  const yearStart = new Date(
-    Date.UTC(
-      date.getUTCFullYear(),
-      0,
-      1,
-    ),
-  );
-
-  return Math.ceil(
-    (
-      (
-        date.getTime() -
-        yearStart.getTime()
-      ) /
-        86400000 +
-      1
-    ) / 7,
   );
 }
 
@@ -358,57 +319,18 @@ function renderMonth({
   publicHolidays,
   connectedDates,
 }) {
-  const firstDate = new Date(
-    Date.UTC(year, monthIndex, 1),
-  );
-
-  const offset =
-    (firstDate.getUTCDay() + 6) % 7;
-
-  const daysInMonth = new Date(
-    Date.UTC(
-      year,
-      monthIndex + 1,
-      0,
-    ),
-  ).getUTCDate();
-
-  const rows = [];
-
-  for (
-    let row = 0;
-    row < 6;
-    row += 1
-  ) {
-    const monday = new Date(
-      Date.UTC(
-        year,
-        monthIndex,
-        1 + row * 7 - offset,
-      ),
-    );
-
+  const rows = getMonthCalendarWeeks(year, monthIndex + 1).map(({
+    week,
+    weekYear,
+    days,
+  }) => {
+    const weekLabel = `Kalenderwoche ${week}, ${weekYear}`;
     const cells = [
-      `<span class="week-number">${isoWeek(
-        toDateKey(monday),
-      )}</span>`,
+      `<span class="week-number" role="note" title="${weekLabel}" aria-label="${weekLabel}">${week}</span>`,
     ];
 
-    for (
-      let column = 0;
-      column < 7;
-      column += 1
-    ) {
-      const day =
-        row * 7 +
-        column -
-        offset +
-        1;
-
-      if (
-        day < 1 ||
-        day > daysInMonth
-      ) {
+    for (const dateKey of days) {
+      if (!dateKey) {
         cells.push(
           '<span class="day empty" aria-hidden="true"></span>',
         );
@@ -416,16 +338,7 @@ function renderMonth({
         continue;
       }
 
-      const dateKey = toDateKey(
-        new Date(
-          Date.UTC(
-            year,
-            monthIndex,
-            day,
-          ),
-        ),
-      );
-
+      const day = Number(dateKey.slice(-2));
       const visual = dayVisual({
         dateKey,
         schoolEvents,
@@ -434,26 +347,23 @@ function renderMonth({
       });
 
       cells.push(
-        `<span class="${visual.className}" title="${escapeHtml(
+        `<span class="${visual.className}" data-date="${dateKey}" title="${escapeHtml(
           visual.title,
         )}">${day}</span>`,
       );
     }
 
-    rows.push(
-      `<div class="calendar-row">${cells.join(
-        "",
-      )}</div>`,
-    );
-  }
+    return `<div class="calendar-row" data-iso-week="${weekYear}-W${String(week).padStart(2, "0")}">${cells.join("")}</div>`;
+  });
 
   return `        <article class="month">
           <h2>${months[monthIndex]}</h2>
           <div class="weekday-row">
             ${weekdays
               .map(
-                (name) =>
-                  `<span>${name}</span>`,
+                (name) => name === "KW"
+                  ? '<span class="week-heading" title="ISO-Kalenderwoche" aria-label="ISO-Kalenderwoche">KW</span>'
+                  : `<span>${name}</span>`,
               )
               .join("")}
           </div>

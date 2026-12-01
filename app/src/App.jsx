@@ -12,6 +12,7 @@ import {
   parseDateKey as parseDate,
   toDateKey,
 } from "./domain/date.js";
+import { getMonthCalendarWeeks } from "./domain/iso-week.js";
 import { getBridgeDaySuggestions } from "./domain/bridge-days.js";
 import { getVacationOptimizerSuggestions } from "./domain/vacation-optimizer.js";
 import {
@@ -552,26 +553,27 @@ function getCalendarMonthKeys(calendarYear) {
   });
 }
 
-function buildMonthCells(year, monthIndex) {
-  const firstDay = new Date(year, monthIndex, 1);
-  const lastDay = new Date(year, monthIndex + 1, 0);
+function CalendarWeekHeading() {
+  const english = getUiLocale() === "en";
+  const label = english ? "ISO calendar week" : "ISO-Kalenderwoche";
 
-  const mondayBasedFirstDay = (firstDay.getDay() + 6) % 7;
-  const cells = [];
+  return (
+    <span className="calendar-week-heading" title={label} aria-label={label}>
+      {english ? "Wk" : "KW"}
+    </span>
+  );
+}
 
-  for (let i = 0; i < mondayBasedFirstDay; i += 1) {
-    cells.push(null);
-  }
+function CalendarWeekNumber({ week, weekYear }) {
+  const label = getUiLocale() === "en"
+    ? `ISO week ${week}, ${weekYear}`
+    : `Kalenderwoche ${week}, ${weekYear}`;
 
-  for (let day = 1; day <= lastDay.getDate(); day += 1) {
-    cells.push(new Date(year, monthIndex, day));
-  }
-
-  while (cells.length % 7 !== 0) {
-    cells.push(null);
-  }
-
-  return cells;
+  return (
+    <span className="calendar-week-number" role="note" title={label} aria-label={label}>
+      {week}
+    </span>
+  );
 }
 
 function findHolidayForDate(date, holidays, publicHolidays = []) {
@@ -668,98 +670,110 @@ function HolidayCalendar({
           const [yearText, monthText] = key.split("-");
           const year = Number(yearText);
           const monthIndex = Number(monthText) - 1;
-          const cells = buildMonthCells(year, monthIndex);
+          const weeks = getMonthCalendarWeeks(year, monthIndex + 1);
 
           return (
             <section className="month-card" key={key}>
               <h3>{formatMonth(year, monthIndex)}</h3>
 
               <div className="weekday-row">
+                <CalendarWeekHeading />
                 {(getUiLocale() === "en" ? ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"] : WEEKDAYS).map((day) => (
                   <span key={day}>{day}</span>
                 ))}
               </div>
 
               <div className="month-days">
-                {cells.map((date, index) => {
-                  if (!date) {
-                    return (
-                      <span
-                        className="calendar-day empty"
-                        key={`empty-${index}`}
-                      />
-                    );
-                  }
-
-                  const holiday = findHolidayForDate(
-                    date,
-                    holidays,
-                    publicHolidays,
-                  );
-                  const freePeriodHoliday = findFreePeriodForDate(
-                    date,
-                    holidays,
-                    publicHolidays,
-                  );
-                  const tone = getHolidayTone(holiday);
-                  const isToday = toDateKey(date) === toDateKey(TODAY);
-                  const isSaturday = date.getDay() === 6;
-                  const isSunday = date.getDay() === 0;
-                  const isFreePeriodOnly =
-                    Boolean(freePeriodHoliday) && !holiday;
-
-                  const dayKey = toDateKey(date);
-                  const holidayLabel = holiday
-                    ? getCalendarHolidayLabel(holiday)
-                    : "";
-                  const freePeriodLabel =
-                    isFreePeriodOnly && freePeriodHoliday
-                      ? `Freie Zeit rund um ${getHolidayLabel(freePeriodHoliday)}`
-                      : "";
-                  const dayDetailLabel = holidayLabel || freePeriodLabel;
-
-                  return (
-                    <button
-                      className={[
-                        "calendar-day",
-                        isSaturday ? "is-saturday" : "",
-                        isSunday ? "is-sunday" : "",
-                        isFreePeriodOnly ? "is-free-period" : "",
-                        holiday ? "is-highlighted" : "",
-                        tone ? `tone-${tone}` : "",
-                        isLimitedScopePublicHoliday(holiday)
-                          ? "is-limited-scope"
-                          : "",
-                        isToday ? "is-today" : "",
-                        dayDetailLabel ? "has-day-detail" : "",
-                        selectedDayDetail?.dateKey === dayKey
-                          ? "is-selected-detail"
-                          : "",
-                      ].join(" ")}
-                      key={dayKey}
-                      type="button"
-                      title={dayDetailLabel}
-                      aria-label={
-                        dayDetailLabel
-                          ? `${formatDate(dayKey)}: ${dayDetailLabel}`
-                          : formatDate(dayKey)
+                {weeks.map(({ week, weekYear, mondayDate, days }) => (
+                  <div
+                    className="calendar-week-row"
+                    key={mondayDate}
+                    data-iso-week={`${weekYear}-W${String(week).padStart(2, "0")}`}
+                  >
+                    <CalendarWeekNumber week={week} weekYear={weekYear} />
+                    {days.map((dayKey, index) => {
+                      if (!dayKey) {
+                        return (
+                          <span
+                            className="calendar-day empty"
+                            key={`empty-${index}`}
+                            aria-hidden="true"
+                          />
+                        );
                       }
-                      onClick={() => {
-                        if (!dayDetailLabel) {
-                          setSelectedDayDetail(null);
-                          return;
-                        }
 
-                        setSelectedDayDetail({
-                          dateKey: dayKey,
-                          label: dayDetailLabel,
-                        });
-                      }}
-                    >
-                      <span>{date.getDate()}</span>
-                    </button>
-                  );
-                })}
+                      const date = parseDate(dayKey);
+                      const holiday = findHolidayForDate(
+                        date,
+                        holidays,
+                        publicHolidays,
+                      );
+                      const freePeriodHoliday = findFreePeriodForDate(
+                        date,
+                        holidays,
+                        publicHolidays,
+                      );
+                      const tone = getHolidayTone(holiday);
+                      const isToday = toDateKey(date) === toDateKey(TODAY);
+                      const isSaturday = date.getDay() === 6;
+                      const isSunday = date.getDay() === 0;
+                      const isFreePeriodOnly =
+                        Boolean(freePeriodHoliday) && !holiday;
+
+                      const holidayLabel = holiday
+                        ? getCalendarHolidayLabel(holiday)
+                        : "";
+                      const freePeriodLabel =
+                        isFreePeriodOnly && freePeriodHoliday
+                          ? `Freie Zeit rund um ${getHolidayLabel(freePeriodHoliday)}`
+                          : "";
+                      const dayDetailLabel = holidayLabel || freePeriodLabel;
+
+                      return (
+                        <button
+                          className={[
+                            "calendar-day",
+                            isSaturday ? "is-saturday" : "",
+                            isSunday ? "is-sunday" : "",
+                            isFreePeriodOnly ? "is-free-period" : "",
+                            holiday ? "is-highlighted" : "",
+                            tone ? `tone-${tone}` : "",
+                            isLimitedScopePublicHoliday(holiday)
+                              ? "is-limited-scope"
+                              : "",
+                            isToday ? "is-today" : "",
+                            dayDetailLabel ? "has-day-detail" : "",
+                            selectedDayDetail?.dateKey === dayKey
+                              ? "is-selected-detail"
+                              : "",
+                          ].join(" ")}
+                          key={dayKey}
+                          type="button"
+                          data-date={dayKey}
+                          title={dayDetailLabel}
+                          aria-label={
+                            dayDetailLabel
+                              ? `${formatDate(dayKey)}: ${dayDetailLabel}`
+                              : formatDate(dayKey)
+                          }
+                          onClick={() => {
+                            if (!dayDetailLabel) {
+                              setSelectedDayDetail(null);
+                              return;
+                            }
+
+                            setSelectedDayDetail({
+                              dateKey: dayKey,
+                              label: dayDetailLabel,
+                            });
+                          }}
+                        >
+                          <span>{date.getDate()}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
               </div>
             </section>
           );
@@ -3284,7 +3298,7 @@ export default function App() {
                 const [yearValue, monthValue] = activeOverlapMonthKey
                   .split("-")
                   .map(Number);
-                const monthCells = buildMonthCells(yearValue, monthValue - 1);
+                const monthWeeks = getMonthCalendarWeeks(yearValue, monthValue);
 
                 return (
                   <div className="overlap-month-slider">
@@ -3337,45 +3351,57 @@ export default function App() {
                       key={activeOverlapMonthKey}
                     >
                       <div className="overlap-weekdays">
+                        <CalendarWeekHeading />
                         {(getUiLocale() === "en" ? ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"] : WEEKDAYS).map((weekday) => (
                           <span key={weekday}>{weekday}</span>
                         ))}
                       </div>
                       <div className="overlap-days">
-                        {monthCells.map((date, index) => {
-                          if (!date) {
-                            return (
-                              <span
-                                className="overlap-day empty"
-                                key={`empty-${index}`}
-                              />
-                            );
-                          }
-
-                          const dateKey = toDateKey(date);
-                          const states =
-                            comparisonOverlapData.dayMap[dateKey] || [];
-                          const level = Math.min(states.length, 4);
-
-                          return (
-                            <span
-                              className={`overlap-day ${level > 0 ? `level-${level}` : ""}`}
-                              key={dateKey}
-                              title={
-                                states.length > 0
-                                  ? `${states.length} Bundesländer: ${states
-                                      .map((item) => item.name)
-                                      .join(", ")}`
-                                  : ""
+                        {monthWeeks.map(({ week, weekYear, mondayDate, days }) => (
+                          <div
+                            className="overlap-week-row"
+                            key={mondayDate}
+                            data-iso-week={`${weekYear}-W${String(week).padStart(2, "0")}`}
+                          >
+                            <CalendarWeekNumber week={week} weekYear={weekYear} />
+                            {days.map((dateKey, index) => {
+                              if (!dateKey) {
+                                return (
+                                  <span
+                                    className="overlap-day empty"
+                                    key={`empty-${index}`}
+                                    aria-hidden="true"
+                                  />
+                                );
                               }
-                            >
-                              <span>{date.getDate()}</span>
-                              {states.length > 0 && (
-                                <strong>{states.length}</strong>
-                              )}
-                            </span>
-                          );
-                        })}
+
+                              const date = parseDate(dateKey);
+                              const states =
+                                comparisonOverlapData.dayMap[dateKey] || [];
+                              const level = Math.min(states.length, 4);
+
+                              return (
+                                <span
+                                  className={`overlap-day ${level > 0 ? `level-${level}` : ""}`}
+                                  key={dateKey}
+                                  data-date={dateKey}
+                                  title={
+                                    states.length > 0
+                                      ? `${states.length} Bundesländer: ${states
+                                          .map((item) => item.name)
+                                          .join(", ")}`
+                                      : ""
+                                  }
+                                >
+                                  <span>{date.getDate()}</span>
+                                  {states.length > 0 && (
+                                    <strong>{states.length}</strong>
+                                  )}
+                                </span>
+                              );
+                            })}
+                          </div>
+                        ))}
                       </div>
                     </article>
                   </div>
@@ -3545,7 +3571,11 @@ export default function App() {
                 ? "Open your state's permanent calendar, then bookmark it in your browser. It always opens the current year."
                 : "Öffne den dauerhaften Bundesland-Kalender und speichere ihn als Lesezeichen. So landest du immer beim aktuellen Jahr."}
             </p>
-            <a className="klaree-bookmark-home-link" href={`${locale === "en" ? "/en/calendar.html" : "/"}?state=${selectedCode}`}>
+            <a
+              className="klaree-bookmark-home-link"
+              href={`${locale === "en" ? "/en/calendar.html" : "/"}?state=${selectedCode}`}
+              data-analytics-action={`klaree-open-permanent-calendar-${selectedCode.toLowerCase()}-${locale}`}
+            >
               {locale === "en" ? "Open permanent state calendar" : "Dauerhaften Bundesland-Kalender öffnen"}
             </a>
             <p className="klaree-bookmark-home-footnote">
