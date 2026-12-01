@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { getMonthCalendarWeeks } from "../src/domain/iso-week.js";
 
 import {
   nodeHolidayRepository,
@@ -2601,7 +2602,7 @@ function bayern2027GoldPageTemplate({
 }) {
   const title = "Schulferien Bayern 2027: Termine und freie Zeit";
   const description =
-    "Schulferien Bayern 2027 mit allen Terminen: Frühjahrs-, Oster-, Pfingst-, Sommer- und Weihnachtsferien, freie Zeit inklusive Wochenenden und Quelle.";
+    "Schulferien Bayern 2027: offizielle Termine, freie Tage mit Wochenenden und Feiertagen. Jahreskalender ansehen, PDF speichern oder ICS herunterladen.";
   const publicHolidays = getPublicHolidaysAroundYear({
     publicHolidayIndex,
     code,
@@ -2637,6 +2638,7 @@ ${seoTopNavHtml({ appHref: `/?state=${code}&year=${year}` })}      <section clas
         <p class="eyebrow">Bayern · Kalenderjahr 2027</p>
         <h1>Schulferien Bayern 2027</h1>
 
+${stateYearQuickActionsHtml({ slug, name, code, year })}
 ${stateYearVisualCalendarHtml({ events, name, code, year })}
 
         <p class="gold-page-intro">
@@ -2646,7 +2648,6 @@ ${stateYearVisualCalendarHtml({ events, name, code, year })}
           anschließen.
         </p>
 
-${stateYearQuickActionsHtml({ slug, name, code, year })}
 ${stateYearSearchHighlightsHtml({ events, name, year })}
 
         <nav class="gold-page-nav" aria-label="Inhalt dieser Seite">
@@ -2861,7 +2862,8 @@ function calendarSharePromptHtml({ locale = "de" } = {}) {
       ? 'A useful tip for family or friends helps others plan their holidays too.'
       : 'Ein Tipp an Familie oder Freunde hilft auch anderen bei der Ferienplanung.') +
     '</p></div>' +
-    '<div class="sf-share-action"><button type="button" class="sf-share-button">' +
+    '<div class="sf-share-action"><button type="button" class="sf-share-button"' +
+    ' data-analytics-action="klaree-share-intent-' + locale + '">' +
     (en ? 'Share calendar' : 'Kalender teilen') +
     '</button><span class="sf-share-status" role="status" aria-live="polite"></span></div>' +
     '</aside>';
@@ -2885,16 +2887,12 @@ function stateYearVisualCalendarHtml({ events, name, code, year, locale = "de" }
 
   const monthHtml = months.map((label, index) => {
     const month = index + 1;
-    const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
-    const offset = (new Date(Date.UTC(year, index, 1)).getUTCDay() + 6) % 7;
     let marked = 0;
-    const padding = Array.from({ length: offset }, () =>
-      '<span class="sf-day sf-day-empty" aria-hidden="true"></span>'
-    ).join("");
-    const days = Array.from({ length: daysInMonth }, (_, dayIndex) => {
-      const day = dayIndex + 1;
-      const key = year + "-" + String(month).padStart(2, "0") +
-        "-" + String(day).padStart(2, "0");
+    const renderDay = (key) => {
+      if (!key) {
+        return '<span class="sf-day sf-day-empty" aria-hidden="true"></span>';
+      }
+      const day = Number(key.slice(8));
       const event = relevantEvents.find((entry) =>
         entry.startDate <= key && entry.endDate >= key
       );
@@ -2916,7 +2914,7 @@ function stateYearVisualCalendarHtml({ events, name, code, year, locale = "de" }
         const dateRange = formatDate(event.startDate) + ' – ' + formatDate(event.endDate);
         return '<a class="sf-day sf-day-holiday' +
           (weekday === 0 || weekday === 6 ? ' sf-day-weekend' : '') + publicClass +
-          '" href="#' + target +
+          '" data-date="' + key + '" href="#' + target +
           '" data-sf-preview-date="' + escapeHtml(dateLabel) +
           '" data-sf-preview-name="' + escapeHtml(holidayLabel) +
           '" data-sf-preview-range="' + escapeHtml(dateRange) +
@@ -2927,9 +2925,18 @@ function stateYearVisualCalendarHtml({ events, name, code, year, locale = "de" }
       }
       return '<span class="sf-day' +
         (weekday === 0 || weekday === 6 ? ' sf-day-weekend' : '') + publicClass +
-        '" aria-label="' + day + '. ' + label + ' ' + year + publicAria +
+        '" data-date="' + key + '" aria-label="' + day + '. ' + label + ' ' + year + publicAria +
         '"' + (publicHoliday ? ' title="' + escapeHtml(publicHolidayLabel) + '"' : '') +
         '>' + day + '</span>';
+    };
+    const weeks = getMonthCalendarWeeks(year, month).map((week) => {
+      const number = String(week.week).padStart(2, "0");
+      const weekLabel = (en ? 'Week ' : 'Kalenderwoche ') + number + ', ' + week.weekYear;
+      return '<div class="sf-month-grid sf-calendar-week" data-iso-week="' +
+        week.weekYear + '-W' + number + '">' +
+        '<span class="sf-week-number" role="note" aria-label="' + weekLabel +
+        '" title="' + weekLabel + '">' + number + '</span>' +
+        week.days.map(renderDay).join("") + '</div>';
     }).join("");
 
     return '<article class="sf-month" id="sf-month-' + year + '-' +
@@ -2938,9 +2945,9 @@ function stateYearVisualCalendarHtml({ events, name, code, year, locale = "de" }
       (marked ? marked + (en ? ' school-free days' : ' schulfreie Tage') : (en ? 'No recorded school breaks' : 'Keine erfassten Schulferien')) +
       '</small></header>' +
       '<div class="sf-month-grid" aria-hidden="true">' +
+      '<span class="sf-weekday sf-weekday-weeknumber">' + (en ? 'Wk' : 'KW') + '</span>' +
       weekDays.map((day) => '<span class="sf-weekday">' + day + '</span>').join("") +
-      '</div><div class="sf-month-grid">' + padding + days +
-      '</div></article>';
+      '</div>' + weeks + '</article>';
   }).join("\n");
 
   const partialWarning = year === 2030
@@ -2979,7 +2986,8 @@ function stateYearVisualCalendarHtml({ events, name, code, year, locale = "de" }
     '<span>' + (en
       ? 'Klaree’s tip: Open this state link and save it as a browser bookmark. It always opens the current year.'
       : 'Klarees Tipp: Öffne diesen Bundesland-Link und speichere ihn als Lesezeichen. Er führt immer zum aktuellen Jahr.') +
-    '</span><a href="' + (en ? '/en/calendar.html' : '/') + '?state=' + encodeURIComponent(code) + '">' +
+    '</span><a href="' + (en ? '/en/calendar.html' : '/') + '?state=' + encodeURIComponent(code) + '"' +
+    ' data-analytics-action="klaree-open-permanent-calendar-' + code.toLowerCase() + '-' + locale + '">' +
     (en ? 'Open permanent state calendar' : 'Dauerhaften Bundesland-Kalender öffnen') +
     '</a><a class="sf-year-ios-link" href="https://apps.apple.com/de/app/schulferienklar/id6811993088"' +
     ' target="_blank" rel="noopener noreferrer">' +
@@ -3125,6 +3133,7 @@ ${seoTopNavHtml({
         </p>
         <h1>${h1}</h1>
 
+${code === "BE" && year === 2027 ? stateYearQuickActionsHtml({ slug, name, code, year }) : ""}
 ${stateYearVisualCalendarHtml({ events, name, code, year })}
 
         <p class="gold-page-intro">
@@ -3134,7 +3143,7 @@ ${indentGoldText(
 )}
         </p>
 
-${stateYearQuickActionsHtml({ slug, name, code, year })}
+${code === "BE" && year === 2027 ? "" : stateYearQuickActionsHtml({ slug, name, code, year })}
 ${stateYearSearchHighlightsHtml({ events, name, year })}
 
         <nav
@@ -4869,7 +4878,7 @@ function berlin2027GoldPageTemplate({
     title:
       "Schulferien Berlin 2027: Termine und freie Tage",
     description:
-      "Schulferien Berlin 2027 mit Winterferien, Osterferien, unterrichtsfreiem AZVO-Tag, Pfingstferien, Sommerferien, PDF, ICS und offizieller Quelle.",
+      "Schulferien Berlin 2027: offizielle Ferien und schulfreie Tage im Jahreskalender. Termine prüfen, PDF speichern oder als ICS herunterladen.",
     marker:
       "berlin-2027",
     eyebrow:
@@ -7171,10 +7180,12 @@ function seoFooterHtml() {
 
 
 function stateYearQuickActionsHtml({ slug, name, code, year }) {
-  return `        <nav class="gold-page-nav" data-state-year-actions="${code}-${year}" aria-label="Kalender und Downloads für ${escapeHtml(name)} ${year}">
-          <a href="/?state=${code}&year=${year}">Kalender öffnen</a>
-          <a href="/downloads/schulferien-${slug}-${year}.pdf">PDF speichern</a>
-          <a href="/downloads/schulferien-${slug}-${year}.ics">ICS herunterladen</a>
+  const featured = year === 2027 && (code === "BY" || code === "BE");
+  const calendarLabel = featured ? `${escapeHtml(name)} ${year} im Kalender öffnen` : "Kalender öffnen";
+  return `        <nav class="gold-page-nav${featured ? " gold-page-actions-featured" : ""}" data-state-year-actions="${code}-${year}" aria-label="Kalender und Downloads für ${escapeHtml(name)} ${year}">
+          <a class="gold-calendar-action" href="/?state=${code}&year=${year}" data-analytics-action="calendar-open-${code.toLowerCase()}-${year}-de">${calendarLabel}</a>
+          <a href="/downloads/schulferien-${slug}-${year}.pdf" data-download-action="download-pdf-${slug}-${year}">PDF speichern</a>
+          <a href="/downloads/schulferien-${slug}-${year}.ics" data-download-action="download-ics-${slug}-${year}">ICS herunterladen</a>
         </nav>
 
 `;

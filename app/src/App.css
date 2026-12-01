@@ -556,6 +556,7 @@ select:focus {
 }
 
 .month-card {
+  min-width: 0;
   padding: 18px;
   border-radius: 22px;
   background: #fbfaf6;
@@ -569,9 +570,14 @@ select:focus {
 }
 
 .weekday-row,
+.calendar-week-row {
+  display: grid;
+  grid-template-columns: 1.4rem repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
 .month-days {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
 }
 
@@ -587,10 +593,31 @@ select:focus {
   text-transform: uppercase;
 }
 
+.weekday-row .calendar-week-heading,
+.overlap-weekdays .calendar-week-heading {
+  color: #536171;
+  font-size: 0.65rem;
+  text-transform: none;
+}
+
+.calendar-week-number {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  border-right: 1px solid rgba(23, 32, 51, 0.1);
+  padding-right: 3px;
+  color: #536171;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .calendar-day {
   position: relative;
   display: grid;
+  min-width: 0;
   min-height: 38px;
+  padding: 0;
   place-items: center;
   border-radius: 12px;
   color: #172033;
@@ -2218,9 +2245,14 @@ button.current-year-link {
 }
 
 .overlap-weekdays,
+.overlap-week-row {
+  display: grid;
+  grid-template-columns: 1.4rem repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
 .overlap-days {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
   gap: 6px;
 }
 
@@ -2234,6 +2266,7 @@ button.current-year-link {
 .overlap-day {
   position: relative;
   display: grid;
+  min-width: 0;
   place-items: center;
   min-height: 42px;
   border-radius: 14px;
@@ -2845,7 +2878,8 @@ button.current-year-link {
   }
 
   .mobile-active-month-calendar .weekday-row,
-  .mobile-active-month-calendar .month-days {
+  .mobile-active-month-calendar .month-days,
+  .mobile-active-month-calendar .calendar-week-row {
     gap: 4px;
   }
 
@@ -3885,7 +3919,8 @@ button.current-year-link {
   }
 
   .hero-mobile-calendar-preview .weekday-row,
-  .hero-mobile-calendar-preview .month-days {
+  .hero-mobile-calendar-preview .month-days,
+  .hero-mobile-calendar-preview .calendar-week-row {
     gap: 3px;
   }
 

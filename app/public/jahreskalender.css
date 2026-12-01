@@ -157,10 +157,13 @@ button {
 .calendar-row { min-height: 29px; }
 
 .week-number {
-  color: #a0a8b0;
+  color: #536171;
   font-size: 0.63rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
+
+.weekday-row .week-heading { color: #536171; }
 
 .day {
   position: relative;
@@ -397,7 +400,7 @@ button {
   }
 
   .week-number {
-    font-size: 4.3pt !important;
+    font-size: 5.2pt !important;
   }
 
   .day {
