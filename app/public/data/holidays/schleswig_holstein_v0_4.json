@@ -13,8 +13,15 @@
       {
         "title": "Sylt, Föhr, Amrum, Helgoland und Halligen",
         "paragraphs": [
-          "Für diese Inseln und Halligen gelten abweichende Ferienregelungen. Die Sommerferien enden grundsätzlich eine Woche früher und die Herbstferien beginnen eine Woche früher als nach der landesweiten Standardregelung."
-        ]
+          "Für diese Inseln und Halligen gelten abweichende Ferienregelungen. Die Sommerferien enden in der Regel eine Woche früher und die Herbstferien beginnen in der Regel eine Woche früher als nach der landesweiten Standardregelung. Besondere Jahresregelungen in der Ferienverordnung sind zusätzlich zu beachten."
+        ],
+        "paragraphsByYear": {
+          "2029": [
+            "Für Sylt, Föhr, Amrum, Helgoland und die Halligen enden die Sommerferien grundsätzlich eine Woche früher als nach der landesweiten Standardregelung.",
+            "Für die Herbstferien 2029 gilt ausdrücklich die Sonderregelung vom 28.09.2029 bis 19.10.2029. Der Beginn lässt sich in diesem Jahr nicht durch einen pauschalen Abzug von sieben Tagen vom landesweiten Termin bestimmen.",
+            "Diese regionalen Termine sind im landesweiten Standardkalender nicht automatisch enthalten."
+          ]
+        }
       },
       {
         "title": "Bewegliche Ferientage",

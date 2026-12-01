@@ -58,6 +58,9 @@ jobs:
       - name: Audit school-free days across all 16 states
         run: node --test tests/statewide-school-free-rules.test.js
 
+      - name: Check calendar previews and published holiday coverage
+        run: node --test tests/calendar-preview.test.js tests/school-holiday-coverage.test.js
+
       - name: Validate data and build SEO
         run: npm run build:seo:checked
 

@@ -647,5 +647,35 @@
       "sourceName": "Ministerium für Allgemeine und Berufliche Bildung, Wissenschaft, Forschung und Kultur Schleswig-Holstein",
       "sourceUrl": "https://www.schleswig-holstein.de/DE/landesregierung/themen/bildung-hochschulen/ferientermine"
     }
-  ]
+  ],
+  "goldPagePolicy": {
+    "navLabel": "SH-Hinweise",
+    "eyebrow": "Wichtig für Schleswig-Holstein",
+    "heading": "Inselregelungen und bewegliche Ferientage",
+    "intro": "Die landesweite Standardübersicht enthält die allgemein geltenden Ferientermine und ausdrücklich landesweit festgelegten schulfreien Tage.",
+    "calculationNote": "Angegeben werden Kalendertage. Regionale Insel- und Hallig-Regelungen, bewegliche Ferientage sowie schulbezogene Abweichungen werden im Standardkalender nicht automatisch eingerechnet.",
+    "highlights": [
+      {
+        "title": "Sylt, Föhr, Amrum, Helgoland und Halligen",
+        "paragraphs": [
+          "Für diese Inseln und Halligen gelten abweichende Ferienregelungen. Die Sommerferien enden in der Regel eine Woche früher und die Herbstferien beginnen in der Regel eine Woche früher als nach der landesweiten Standardregelung. Besondere Jahresregelungen in der Ferienverordnung sind zusätzlich zu beachten."
+        ],
+        "paragraphsByYear": {
+          "2029": [
+            "Für Sylt, Föhr, Amrum, Helgoland und die Halligen enden die Sommerferien grundsätzlich eine Woche früher als nach der landesweiten Standardregelung.",
+            "Für die Herbstferien 2029 gilt ausdrücklich die Sonderregelung vom 28.09.2029 bis 19.10.2029. Der Beginn lässt sich in diesem Jahr nicht durch einen pauschalen Abzug von sieben Tagen vom landesweiten Termin bestimmen.",
+            "Diese regionalen Termine sind im landesweiten Standardkalender nicht automatisch enthalten."
+          ]
+        }
+      },
+      {
+        "title": "Bewegliche Ferientage",
+        "paragraphs": [
+          "Bewegliche Ferientage werden nach der Ferienverordnung von der Schulkonferenz nach Abstimmung festgelegt. Sie sind deshalb nicht als allgemeine landesweite Termine eingetragen.",
+          "Auch vorgesehene Ersatztermine gelten nicht automatisch für jede Schule, sondern nur unter den in der Ferienverordnung genannten Bedingungen."
+        ]
+      }
+    ],
+    "footerNote": "Für berufsbildende Schulen und Landesförderzentren mit Internat können abweichende Ferien festgelegt werden. Im Zweifel ist der Ferienplan der eigenen Schule maßgeblich."
+  }
 }

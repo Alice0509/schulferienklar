@@ -514,7 +514,7 @@ for (const [
         'class="sf-share-klaree"',
         'src="/klaree-rest.webp"',
         'src="/calendar-share.js"',
-        'href="/?state=' + code + '"',
+        'href="/en/calendar.html?state=' + code + '"',
         'Come back to Schulferienklar',
         'class="sf-year-ios-link"',
         'iPhone app with home-screen widgets',
